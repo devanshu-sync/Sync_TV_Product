@@ -156,7 +156,6 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
           <button type="button" class="hn" id="hero-play" aria-label="Pause"></button>
           <button type="button" class="hn" id="hero-mute" aria-label="Unmute"></button>
           <button type="button" class="hn hn-main" id="hero-next" aria-label="Next ad"><svg width="12" height="16" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button type="button" class="hn hn-light" id="hero-open" aria-label="Watch this ad with sound"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2L9 7M7 14H2V9M2 14l5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
     </div>
@@ -568,7 +567,6 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
   btnMute.addEventListener('click', function () { setMute(!bg.muted); if (!bg.muted && userPaused) { userPaused = false; syncPlayback(); } });
   document.getElementById('hero-prev').addEventListener('click', function () { show(cur - 1); });
   document.getElementById('hero-next').addEventListener('click', function () { show(cur + 1); });
-  document.getElementById('hero-open').addEventListener('click', function () { openModal(top[cur].a.id); });
   setMute(true);
 
   // pause while the hero is scrolled away or a full player is open
