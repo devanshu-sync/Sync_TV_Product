@@ -15,6 +15,12 @@ Drop a new export into `dashboard-export/`, copy its `videos/` into `SyncMedia-w
 python3 SyncMedia-website4/scripts/build_data.py
 ```
 
+Then make the still images (posters) the page shows while videos load (needs ffmpeg):
+
+```bash
+sh SyncMedia-website4/scripts/make_posters.sh
+```
+
 ## Preview locally
 
 ```bash

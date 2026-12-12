@@ -41,7 +41,7 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
 .ad{position:relative;transition:border-color .22s,box-shadow .22s,transform .22s cubic-bezier(.2,.8,.2,1),background-color .22s}
 #rows .ad:hover,#rows .ad:focus-within{z-index:3;background:#FFFFFF;box-shadow:0 24px 48px rgba(15,27,61,.24);transform:scale(1.025)}
 .ad .thumb video,.ad .thumb img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-.ad:hover .thumb video,.ad:focus-within .thumb video{transform:scale(1.08)}
+.ad:hover .thumb video,.ad:focus-within .thumb video,.ad:hover .thumb img,.ad:focus-within .thumb img{transform:scale(1.08)}
 .ad .rank{transition:background-color .22s,transform .22s}
 .ad:hover .rank{background:#7A3FD1;transform:scaleY(1.1)}
 .ad:hover .meta .t{color:#1F5FD6}
@@ -244,6 +244,8 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
   var PAGE = 20;
   var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var nf = new Intl.NumberFormat('en-US');
+  // still image made from each video by scripts/make_posters.sh (videos/x.mp4 -> posters/x.jpg)
+  function posterOf(video) { return video.replace(/^videos\//, 'posters/').replace(/\.mp4$/, '.jpg'); }
   // channel name (as in the export) -> logo file in images/channels/; channels without a logo show their name
   var CH_LOGO = { 'RCTI': 'rcti.png', 'MNC TV': 'mnc-tv.png', 'GTV': 'gtv.png', 'iNews': 'inews.png', 'Metro TV': 'metro-tv.png', 'Trans TV': 'trans-tv.png', 'Trans 7': 'trans-7.png' };
   var state = { cat: 'All', from: 0, to: D.days.length - 1, ch: new Set(), q: '', sort: 'spots', shown: PAGE };
@@ -282,7 +284,7 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
   // ---------- render ----------
   function thumb(item, rank) {
     var a = item.a, media;
-    if (a.video) media = '<video src="' + esc(a.video) + '#t=1" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true"></video>';
+    if (a.video) media = '<img src="' + esc(posterOf(a.video)) + '" alt="' + esc(a.brand) + ' TV spot still" loading="lazy" decoding="async">';
     else if (a.img) media = '<img src="' + esc(a.img) + '" alt="' + esc(a.brand) + ' TV spot still" loading="lazy">';
     else media = '<div class="ph" aria-hidden="true">' + esc(a.brand) + '</div>';
     var play = a.video ? '<button type="button" class="play" data-play="' + esc(a.id) + '" aria-label="Play ' + esc(a.brand) + ' TV spot"><svg width="16" height="18" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 1l11 7-11 7z" fill="currentColor"></path></svg></button>' : '';
@@ -429,18 +431,24 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
 
   // ---------- hover preview: play the row's video muted while hovered ----------
   var hovered = null;
+  // the video is only created (and downloaded) when a row is hovered; the poster shows until it plays
   function startPreview(rowEl) {
-    var v = rowEl.querySelector('.thumb video'); if (!v) return;
+    var a = (totalsById[rowEl.getAttribute('data-id')] || {}).a; if (!a || !a.video) return;
+    var thumbEl = rowEl.querySelector('.thumb'), v = thumbEl.querySelector('video');
+    if (!v) {
+      v = document.createElement('video');
+      v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+      v.poster = posterOf(a.video); v.src = a.video;
+      thumbEl.insertBefore(v, thumbEl.querySelector('.rank'));
+    }
     rowEl.classList.add('previewing');
-    v.muted = true; v.loop = true;
-    if (v.currentTime < 0.05 || v.ended) v.currentTime = 0;
     var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
   }
   function stopPreview(rowEl) {
     var v = rowEl.querySelector('.thumb video'); if (!v) return;
     rowEl.classList.remove('previewing');
-    v.pause();
-    try { v.currentTime = 1; } catch (err) {}
+    v.pause(); v.removeAttribute('src'); v.load(); v.remove();
   }
   var rowsEl = document.getElementById('rows');
   rowsEl.addEventListener('mouseover', function (e) {
@@ -459,6 +467,7 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
   function openModal(id) {
     var it = lastList.filter(function (x) { return x.a.id === id; })[0] || totalsById[id]; if (!it) return;
     heroPause(true);
+    mv.poster = posterOf(it.a.video);
     mv.src = it.a.video;
     document.getElementById('modal-t').textContent = it.a.brand + ' — ' + it.a.product;
     document.getElementById('modal-s').textContent = nf.format(it.spots) + ' spots · ' + fmtAir(it.air) + ' airtime · ' + it.a.dur.toFixed(1) + 's';
@@ -522,13 +531,18 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
     var t = top[i];
     dotEls[i].setAttribute('aria-selected', 'true');
 
-    // crossfade the big preview to the new ad
-    bg.classList.add('fading');
-    setTimeout(function () {
-      bg.src = t.a.video; bg.currentTime = 0;
+    // big preview: poster shows straight away, video streams in behind it
+    var first = !bg.getAttribute('src');
+    function load() {
+      bg.poster = posterOf(t.a.video);
+      bg.src = t.a.video;
       bg.classList.remove('fading');
       syncPlayback();
-    }, reduce ? 0 : 300);
+    }
+    if (first || reduce) load();
+    else { bg.classList.add('fading'); setTimeout(load, 300); }
+    // warm up the next ad's poster so the switch is instant
+    (new Image()).src = posterOf(top[(i + 1) % top.length].a.video);
 
     document.getElementById('hero-rank').textContent = i + 1;
     document.getElementById('hero-title').textContent = t.a.brand + ' — ' + t.a.product;
