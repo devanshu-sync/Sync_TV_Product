@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Local tooling / previews
+.claude/
+
+# Old backup archive
+*.zip
+
+# Duplicate of SyncMedia-website4/videos (the site serves its own copy)
+dashboard-export/videos/

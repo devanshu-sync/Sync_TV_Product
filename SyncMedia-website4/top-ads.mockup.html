@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SyncMedia — Leaderboards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
+.sm-nav a:hover{color:#1F5FD6}
+.sm-foot:hover{color:#FFFFFF !important}
+.sm-nav a.sm-btn:hover{color:#FFFFFF;background:#1747A6 !important}
+</style>
+</head>
+<body>
+<div style="width: 100%; min-height: 2641px; background: #F6F8FC; font-family: Rubik, system-ui, sans-serif; color: #0F1B3D">
+
+  <header style="position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 48px; padding: 26px clamp(20px, 4vw, 104px); background: rgba(255,255,255,0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(226,232,242,0.8)">
+    <a href="index.html" aria-label="SyncMedia home" style="display: flex; align-items: center"><img src="images/sync-logo.png" alt="SYNC" style="height: 46px; width: auto; display: block; transform: translateY(10px)"></a>
+    <div class="sm-nav" style="flex: 1 1 520px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px clamp(40px, 4vw, 64px); font-size: 15px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; color: #1E2A52">
+      <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px clamp(40px, 4vw, 64px)">
+        <a href="top-ads.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; padding: 12px 0; color: #1F5FD6">Leaderboards<svg width="13" height="8" viewBox="0 0 12 7" aria-hidden="true" style="flex: 0 0 auto"><path d="M0 0h12L6 7z" fill="#5A6680"></path></svg></a>
+        <a href="#browse-tv-ads" style="display: flex; align-items: center; gap: 12px; padding: 12px 0; color: #1E2A52">Browse TV Ads<svg width="13" height="8" viewBox="0 0 12 7" aria-hidden="true" style="flex: 0 0 auto"><path d="M0 0h12L6 7z" fill="#5A6680"></path></svg></a>
+      </nav>
+      <div style="flex: 1 1 420px; display: flex; align-items: center; justify-content: flex-end; gap: 28px">
+        <form role="search" style="flex: 1 1 360px; max-width: 480px; display: flex; align-items: center; gap: 12px; margin: 0; padding: 3px 18px 3px 16px; background: #FFFFFF; border: 1px solid #1F5FD6; border-radius: 999px; text-transform: none; letter-spacing: 0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F1B3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: 0 0 auto"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <label for="ad-search-TopB" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search ads</label>
+          <input id="ad-search-TopB" type="search" placeholder="Search ads from across top 10 Indonesian channels" style="flex: 1 1 auto; min-width: 0; border: 0; outline: none; background: transparent; font-family: Rubik, system-ui, sans-serif; font-size: 15px; color: #0F1B3D; padding: 6px 0">
+        </form>
+        <a href="#login" class="sm-btn" style="display: inline-flex; align-items: center; padding: 12px 34px; background: #1F5FD6; color: #FFFFFF; font-size: 18px; font-weight: 700; letter-spacing: 0; text-transform: none">Log In</a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding: 64px clamp(20px, 4vw, 64px) 96px; display: flex; flex-direction: column; gap: 32px">
+    <div style="position: relative; display: flex; flex-direction: column; gap: 20px; padding: 24px 0">
+      <svg aria-hidden="true" viewBox="0 0 1914 320" preserveAspectRatio="xMidYMid slice" style="position: absolute; left: 0; top: -12px; width: 100%; height: calc(100% + 24px); opacity: 0.22; pointer-events: none; z-index: 0" fill="url(#sm-wave-grad)"><defs><linearGradient id="sm-wave-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1914" y2="0"><stop offset="0" stop-color="#9CC2FF" stop-opacity="0.15"></stop><stop offset="0.5" stop-color="#5B8FEA" stop-opacity="0.75"></stop><stop offset="1" stop-color="#9CC2FF" stop-opacity="0.15"></stop></linearGradient></defs><rect x="0" y="130" width="16" height="60" rx="8"></rect><rect x="26" y="109" width="16" height="102" rx="8"></rect><rect x="52" y="126" width="16" height="67" rx="8"></rect><rect x="78" y="122" width="16" height="75" rx="8"></rect><rect x="104" y="117" width="16" height="86" rx="8"></rect><rect x="130" y="104" width="16" height="112" rx="8"></rect><rect x="156" y="106" width="16" height="107" rx="8"></rect><rect x="182" y="114" width="16" height="91" rx="8"></rect><rect x="208" y="120" width="16" height="80" rx="8"></rect><rect x="234" y="112" width="16" height="95" rx="8"></rect><rect x="260" y="88" width="16" height="143" rx="8"></rect><rect x="286" y="113" width="16" height="94" rx="8"></rect><rect x="312" y="94" width="16" height="132" rx="8"></rect><rect x="338" y="114" width="16" height="92" rx="8"></rect><rect x="364" y="93" width="16" height="134" rx="8"></rect><rect x="390" y="97" width="16" height="126" rx="8"></rect><rect x="416" y="72" width="16" height="176" rx="8"></rect><rect x="442" y="88" width="16" height="144" rx="8"></rect><rect x="468" y="98" width="16" height="124" rx="8"></rect><rect x="494" y="88" width="16" height="144" rx="8"></rect><rect x="520" y="78" width="16" height="163" rx="8"></rect><rect x="546" y="52" width="16" height="216" rx="8"></rect><rect x="572" y="84" width="16" height="153" rx="8"></rect><rect x="598" y="76" width="16" height="167" rx="8"></rect><rect x="624" y="92" width="16" height="137" rx="8"></rect><rect x="650" y="46" width="16" height="227" rx="8"></rect><rect x="676" y="76" width="16" height="169" rx="8"></rect><rect x="702" y="36" width="16" height="247" rx="8"></rect><rect x="728" y="72" width="16" height="177" rx="8"></rect><rect x="754" y="77" width="16" height="166" rx="8"></rect><rect x="780" y="54" width="16" height="213" rx="8"></rect><rect x="806" y="40" width="16" height="241" rx="8"></rect><rect x="832" y="28" width="16" height="264" rx="8"></rect><rect x="858" y="62" width="16" height="196" rx="8"></rect><rect x="884" y="77" width="16" height="166" rx="8"></rect><rect x="910" y="71" width="16" height="178" rx="8"></rect><rect x="936" y="16" width="16" height="289" rx="8"></rect><rect x="962" y="73" width="16" height="174" rx="8"></rect><rect x="988" y="32" width="16" height="256" rx="8"></rect><rect x="1014" y="74" width="16" height="171" rx="8"></rect><rect x="1040" y="54" width="16" height="213" rx="8"></rect><rect x="1066" y="48" width="16" height="223" rx="8"></rect><rect x="1092" y="32" width="16" height="257" rx="8"></rect><rect x="1118" y="44" width="16" height="231" rx="8"></rect><rect x="1144" y="72" width="16" height="175" rx="8"></rect><rect x="1170" y="68" width="16" height="183" rx="8"></rect><rect x="1196" y="70" width="16" height="179" rx="8"></rect><rect x="1222" y="30" width="16" height="259" rx="8"></rect><rect x="1248" y="86" width="16" height="148" rx="8"></rect><rect x="1274" y="68" width="16" height="184" rx="8"></rect><rect x="1300" y="92" width="16" height="135" rx="8"></rect><rect x="1326" y="62" width="16" height="197" rx="8"></rect><rect x="1352" y="77" width="16" height="166" rx="8"></rect><rect x="1378" y="62" width="16" height="196" rx="8"></rect><rect x="1404" y="86" width="16" height="149" rx="8"></rect><rect x="1430" y="104" width="16" height="112" rx="8"></rect><rect x="1456" y="86" width="16" height="148" rx="8"></rect><rect x="1482" y="90" width="16" height="140" rx="8"></rect><rect x="1508" y="74" width="16" height="173" rx="8"></rect><rect x="1534" y="106" width="16" height="107" rx="8"></rect><rect x="1560" y="110" width="16" height="101" rx="8"></rect><rect x="1586" y="116" width="16" height="89" rx="8"></rect><rect x="1612" y="88" width="16" height="145" rx="8"></rect><rect x="1638" y="110" width="16" height="100" rx="8"></rect><rect x="1664" y="98" width="16" height="123" rx="8"></rect><rect x="1690" y="118" width="16" height="84" rx="8"></rect><rect x="1716" y="116" width="16" height="88" rx="8"></rect><rect x="1742" y="108" width="16" height="104" rx="8"></rect><rect x="1768" y="109" width="16" height="102" rx="8"></rect><rect x="1794" y="107" width="16" height="106" rx="8"></rect><rect x="1820" y="124" width="16" height="72" rx="8"></rect><rect x="1846" y="124" width="16" height="72" rx="8"></rect><rect x="1872" y="128" width="16" height="65" rx="8"></rect><rect x="1898" y="106" width="16" height="107" rx="8"></rect></svg>
+      <h1 style="position: relative; z-index: 1; margin: 0; font-family: Rubik, system-ui, sans-serif; font-weight: 700; font-size: clamp(32px, 3.1vw, 45px); line-height: 1.12; letter-spacing: -0.01em; color: #1B0F45">Explore Indonesia's Most Popular TV Ads</h1>
+      <p style="position: relative; z-index: 1; margin: 0; max-width: 1100px; font-size: 19px; line-height: 1.6; color: #34405A">Discover the top-performing TV advertisements across Indonesia. View leading brands and campaigns ranked by the number of TV spots, airtime, and channels. Compare competitor advertising activity, identify popular channels, and uncover emerging trends across the Indonesian TV advertising market.</p>
+    </div>
+    <div role="group" aria-label="Filters" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px">
+        <button type="button" aria-haspopup="listbox" style="display: inline-flex; align-items: center; gap: 22px; padding: 12px 22px 12px 26px; background: #FFFFFF; border: 2px solid #0F1B3D; border-radius: 999px; font-family: Rubik, system-ui, sans-serif; font-size: 17px; font-weight: 700; color: #0F1B3D; cursor: pointer">Category: All<svg width="14" height="9" viewBox="0 0 12 7" aria-hidden="true"><path d="M0 0h12L6 7z" fill="#0F1B3D"></path></svg></button>
+        <button type="button" aria-haspopup="listbox" style="display: inline-flex; align-items: center; gap: 22px; padding: 12px 22px 12px 26px; background: #FFFFFF; border: 2px solid #0F1B3D; border-radius: 999px; font-family: Rubik, system-ui, sans-serif; font-size: 17px; font-weight: 700; color: #0F1B3D; cursor: pointer">Date: All<svg width="14" height="9" viewBox="0 0 12 7" aria-hidden="true"><path d="M0 0h12L6 7z" fill="#0F1B3D"></path></svg></button>
+        <button type="button" aria-haspopup="listbox" style="display: inline-flex; align-items: center; gap: 22px; padding: 12px 22px 12px 26px; background: #FFFFFF; border: 2px solid #0F1B3D; border-radius: 999px; font-family: Rubik, system-ui, sans-serif; font-size: 17px; font-weight: 700; color: #0F1B3D; cursor: pointer">Channels: All<svg width="14" height="9" viewBox="0 0 12 7" aria-hidden="true"><path d="M0 0h12L6 7z" fill="#0F1B3D"></path></svg></button>
+    </div>
+    <div style="overflow-x: auto">
+    <div style="min-width: 1160px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: grid; grid-template-columns: minmax(480px, 1fr) 120px 150px 300px; align-items: center; column-gap: 40px; row-gap: 16px; padding: 22px 28px; background: #1F5FD6; border-radius: 8px">
+        <span style="font-family: Rubik, system-ui, sans-serif; font-weight: 700; font-size: 18px; color: #FFFFFF">Brand Ad</span>
+        <span style="font-family: Rubik, system-ui, sans-serif; font-weight: 700; font-size: 18px; color: #FFFFFF">TV Spots</span>
+        <span style="font-family: Rubik, system-ui, sans-serif; font-weight: 700; font-size: 18px; color: #FFFFFF">Airtime</span>
+        <span style="font-family: Rubik, system-ui, sans-serif; font-weight: 700; font-size: 18px; color: #FFFFFF">Channels</span>
+      </div>
+      <div style="display: grid; grid-template-columns: minmax(480px, 1fr) 120px 150px 300px; align-items: center; column-gap: 40px; row-gap: 16px; padding: 20px 28px; overflow: hidden; background: #FFFFFF; border: 2px solid #1F5FD6; box-shadow: 0 8px 24px rgba(15,27,61,0.10); border-radius: 12px">
+        <div style="display: flex; align-items: center; gap: 28px; min-width: 0">
+          <div style="position: relative; flex: 0 0 auto; align-self: stretch; width: 300px; min-height: 192px; margin: -20px 0 -20px -28px; border-radius: 0; overflow: hidden; background: #0F1B3D">
+            <img src="images/masako.jpg" alt="Masako TV spot still" style="width: 100%; height: 100%; object-fit: cover; display: block">
+            <span aria-label="Rank 1" style="position: absolute; left: 0; top: 0; width: 46px; height: 46px; border-radius: 0 0 22px 0; display: flex; align-items: center; justify-content: center; background: #1F5FD6; color: #FFFFFF; font-family: Rubik, system-ui, sans-serif; font-weight: 700; font-size: 19px; box-shadow: none">1</span>
+            <a href="#play-1" aria-label="Play Masako TV spot" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 52px; height: 52px; border-radius: 26px; background: rgba(31,95,214,0.92); display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg width="16" height="18" viewBox="0 0 14 16" aria-hidden="true"><path d="M2 1l11 7-11 7z" fill="currentColor"></path></svg></a>
+            <span style="position: absolute; right: 0; bottom: 0; font-size: 12px; font-weight: 600; color: #FFFFFF; background: rgba(8,24,64,0.85); padding: 6px 12px; border-radius: 14px 0 0 0">4.2s</span>
+          </div>
+          <div style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; overflow-wrap: anywhere">
+            <span style="font-family: Rubik, system-ui, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.3; display: block">Masako — Chicken seasoning</span>
+            <span style="font-size: 16px; font-weight: 500; color: #34405A; display: block">Masako</span>
+            <span style="font-size: 14px; color: #5A6680; display: block">Last aired 4 Dec 2026</span>
+          </div>
+        </div>
+        <span style="font-family: Rubik, system-ui, sans-serif; font-size: 24px; font-weight: 700; display: block">67</span>
+        <span style="font-family: Rubik, system-ui, sans-serif; font-size: 22px; font-weight: 700; display: block">2h23m</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 14px; font-weight: 600; color: #1747A6; background: #E3ECFB; padding: 6px 12px; border-radius: 999px">Trans TV · 40</span><span style="font-size: 14px; font-weight: 600; color: #1747A6; background: #E3ECFB; padding: 6px 12px; border-radius: 999px">GTV · 15</span><span style="font-size: 14px; font-weight: 600; color: #1747A6; background: #E3ECFB; padding: 6px 12px; border-radius: 999px">RCTI · 5</span><span style="font-size: 14px; font-weight: 600; color: #1747A6; background: #E3ECFB; padding: 6px 12px; border-radius: 999px">Trans 7 · 4</span></div>
+      </div>
+      <div style="display: grid; grid-template-columns: minmax(480px, 1fr) 120px 150px 300px; align-items: center; column-gap: 40px; row-gap: 16px; padding: 20px 28px; overflow: hidden; background: #FFFFFF; border: 1px solid #E2E8F2; border-radius: 12px">
+        <div style="display: flex; align-items: center; gap: 28px; min-width: 0">
+          <div style="position: relative; flex: 0 0 auto; align-self: stretch; width: 300px; min-height: 192px; margin: -20px 0 -20px -28px; border-radius: 0; overflow: hidden; background: #0F1B3D">
+            <img src="images/ajinomoto.jpg" alt="Ajinomoto Sajiku TV spot still" style="width: 100%; height: 100%; object-fit: cover; display: block">
+            <span aria-label="Rank 2" style="position: absolute; left: 0; top: 0; width: 46px; height: 46px; border-radius: 0 0 22px 0; display: flex; align-items: center; justify-content: center; background: #1F5FD6; color: #FFFFFF; font-family: Rubik, system-ui, sans-serif; font-weight: 700; font-size: 19px; box-shadow: none">2</span>
+            <span style="position: absolute; right: 0; bottom: 0; font-size: 12px; font-weight: 600; color: #FFFFFF; background: rgba(8,24,64,0.85); padding: 6px 12px; border-radius: 14px 0 0 0">29.1s</span>
+          </div>
+          <div style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; overflow-wrap: anywhere">
+            <span style="font-family: Rubik, system-ui, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.3; display: block">Ajinomoto Sajiku — Seasoned flour</span>
+            <span style="font-size: 16px; font-weight: 500; color: #34405A; display: block">Ajinomoto Sajiku</span>
+            <span style="font-size: 14px; color: #5A6680; display: block">Last aired 1 Dec 2026</span>
+          </div>
+        </div>
+        <span style="font-family: Rubik, system-ui, sans-serif; font-size: 24px; font-weight: 700; display: block">54</span>
+        <span style="font-family: Rubik, system-ui, sans-serif; font-size: 22px; font-weight: 700; display: block">1h52m</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 14px; font-weight: 600; color: #1747A6; background: #E3ECFB; padding: 6px 12px; border-radius: 999px">MNC TV · 17</span><span style="font-size: 14px; font-weight: 600; color: #1747A6; background: #E3ECFB; padding: 6px 12px; border-radius: 999px">GTV · 12</span><span style="font-size: 14px; font-weight: 600; color: #1747A6; background: #E3ECFB; padding: 6px 12px; border-radius: 999px">Trans 7 · 11</span><span style="font-size: 14px; font-weight: 600; color: #1747A6; background: #E3ECFB; padding: 6px 12px; border-radius: 999px">RCTI · 7</span></div>
+      </div>
+      <div style="display: grid; grid-template-columns: minmax(480px, 1fr) 120px 150px 300px; align-items: center; column-gap: 40px; row-gap: 16px; padding: 20px 28px; overflow: hidden; background: #FFFFFF; border: 1px solid #E2E8F2; border-radius: 12px">
+        <div style="display: flex; align-items: center; gap: 28px; min-width: 0">
+          <div style="position: relative; flex: 0 0 auto; align-self: stretch; width: 300px; min-height: 192px; margin: -20px 0 -20px -28px; border-radius: 0; overflow: hidden; background: #0F1B3D">
+            <img src="images/byebye.jpg" alt="ByeBye Fever TV spot still" style="width: 100%; height: 100%; object-fit: cover; display: block">
+            <span aria-label="Rank 3" style="position: absolute; left: 0; top: 0; width: 46px; height: 46px; border-radius: 0 0 22px 0; display: flex; align-items: center; justify-content: center; background: #1F5FD6; color: #FFFFFF; font-family: Rubik, system-ui, sans-serif; font-weight: 700; font-size: 19px; box-shadow: none">3</span>
+            <span style="position: absolute; right: 0; bottom: 0; font-size: 12px; font-weight: 600; color: #FFFFFF; background: rgba(8,24,64,0.85); padding: 6px 12px; border-radius: 14px 0 0 0">14.2s</span>
+          </div>
+          <div style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; overflow-wrap: anywhere">
+            <span style="font-family: Rubik, system-ui, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.3; display: block">ByeBye Fever — Cooling gel sheets</span>
+            <span style="font-size: 16px; font-weight: 500; color: #34405A; display: block">ByeBye Fever</span>
+            <span style="font-size: 14px; color: #5A6680; display: block">Last aired 2 Dec 2026, 11:45</span>
+          </div>
+        </div>
+        <span style="font-family: Rubik, system-ui, sans-serif; font-size: 24px; font-weight: 700; display: block">45</span>
+        <span style="font-family: Rubik, system-ui, sans-serif; font-size: 22px; font-weight: 700; display: block">1h31m</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 14px; font-weight: 600; color: #1747A6; background: #E3ECFB; padding: 6px 12px; border-radius: 999px">MNC TV · 27</span><span style="font-size: 14px; font-weight: 600; color: #1747A6; background: #E3ECFB; padding: 6px 12px; border-radius: 999px">GTV · 18</span></div>
+      </div>
+      <div style="display: grid; grid-template-columns: minmax(480px, 1fr) 120px 150px 300px; align-items: center; column-gap: 40px; row-gap: 16px; padding: 20px 28px; overflow: hidden; background: #FFFFFF; border: 1px solid #E2E8F2; border-radius: 12px">
+        <div style="display: flex; align-items: center; gap: 28px; min-width: 0">
+          <div style="position: relative; flex: 0 0 auto; align-self: stretch; width: 300px; min-height: 192px; margin: -20px 0 -20px -28px; border-radius: 0; overflow: hidden; background: #0F1B3D">
+            <img src="images/tehpucuk.jpg" alt="Teh Pucuk Harum TV spot still" style="width: 100%; height: 100%; object-fit: cover; display: block">
+            <span aria-label="Rank 4" style="position: absolute; left: 0; top: 0; width: 46px; height: 46px; border-radius: 0 0 22px 0; display: flex; align-items: center; justify-content: center; background: #1F5FD6; color: #FFFFFF; font-family: Rubik, system-ui, sans-serif; font-weight: 700; font-size: 19px; box-shadow: none">4</span>
+            <span style="position: absolute; right: 0; bottom: 0; font-size: 12px; font-weight: 600; color: #FFFFFF; background: rgba(8,24,64,0.85); padding: 6px 12px; border-radius: 14px 0 0 0">9.0s</span>
+          </div>
+          <div style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; overflow-wrap: anywhere">
+            <span style="font-family: Rubik, system-ui, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.3; display: block">Teh Pucuk Harum — Bottled tea</span>
+            <span style="font-size: 16px; font-weight: 500; color: #34405A; display: block">Teh Pucuk Harum</span>
+            <span style="font-size: 14px; color: #5A6680; display: block">Last aired 28 Nov 2026, 16:46</span>
+          </div>
+        </div>
+        <span style="font-family: Rubik, system-ui, sans-serif; font-size: 24px; font-weight: 700; display: block">45</span>
+        <span style="font-family: Rubik, system-ui, sans-serif; font-size: 22px; font-weight: 700; display: block">1h18m</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 14px; font-weight: 600; color: #1747A6; background: #E3ECFB; padding: 6px 12px; border-radius: 999px">GTV</span></div>
+      </div>
+      <div style="display: grid; grid-template-columns: minmax(480px, 1fr) 120px 150px 300px; align-items: center; column-gap: 40px; row-gap: 16px; padding: 20px 28px; overflow: hidden; background: #FFFFFF; border: 1px solid #E2E8F2; border-radius: 12px">
+        <div style="display: flex; align-items: center; gap: 28px; min-width: 0">
+          <div style="position: relative; flex: 0 0 auto; align-self: stretch; width: 300px; min-height: 192px; margin: -20px 0 -20px -28px; border-radius: 0; overflow: hidden; background: #0F1B3D">
+            <img src="images/lemonmadu.jpg" alt="Teh Lemon Madu TV spot still" style="width: 100%; height: 100%; object-fit: cover; display: block">
+            <span aria-label="Rank 5" style="position: absolute; left: 0; top: 0; width: 46px; height: 46px; border-radius: 0 0 22px 0; display: flex; align-items: center; justify-content: center; background: #1F5FD6; color: #FFFFFF; font-family: Rubik, system-ui, sans-serif; font-weight: 700; font-size: 19px; box-shadow: none">5</span>
+            <span style="position: absolute; right: 0; bottom: 0; font-size: 12px; font-weight: 600; color: #FFFFFF; background: rgba(8,24,64,0.85); padding: 6px 12px; border-radius: 14px 0 0 0">7.9s</span>
+          </div>
+          <div style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; overflow-wrap: anywhere">
+            <span style="font-family: Rubik, system-ui, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.3; display: block">Teh Lemon Madu — Lemon tea</span>
+            <span style="font-size: 16px; font-weight: 500; color: #34405A; display: block">Teh Lemon Madu</span>
+            <span style="font-size: 14px; color: #5A6680; display: block">Last aired 8 Dec 2026, 4:26</span>
+          </div>
+        </div>
+        <span style="font-family: Rubik, system-ui, sans-serif; font-size: 24px; font-weight: 700; display: block">23</span>
+        <span style="font-family: Rubik, system-ui, sans-serif; font-size: 22px; font-weight: 700; display: block">0h47m</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 14px; font-weight: 600; color: #1747A6; background: #E3ECFB; padding: 6px 12px; border-radius: 999px">MNC TV</span></div>
+      </div>
+      <div style="display: grid; grid-template-columns: minmax(480px, 1fr) 120px 150px 300px; align-items: center; column-gap: 40px; row-gap: 16px; padding: 20px 28px; overflow: hidden; background: #FFFFFF; border: 1px solid #E2E8F2; border-radius: 12px">
+        <div style="display: flex; align-items: center; gap: 28px; min-width: 0">
+          <div style="position: relative; flex: 0 0 auto; align-self: stretch; width: 300px; min-height: 192px; margin: -20px 0 -20px -28px; border-radius: 0; overflow: hidden; background: #0F1B3D">
+            <img src="images/nipis.jpg" alt="Nipis Madu TV spot still" style="width: 100%; height: 100%; object-fit: cover; display: block">
+            <span aria-label="Rank 6" style="position: absolute; left: 0; top: 0; width: 46px; height: 46px; border-radius: 0 0 22px 0; display: flex; align-items: center; justify-content: center; background: #1F5FD6; color: #FFFFFF; font-family: Rubik, system-ui, sans-serif; font-weight: 700; font-size: 19px; box-shadow: none">6</span>
+            <span style="position: absolute; right: 0; bottom: 0; font-size: 12px; font-weight: 600; color: #FFFFFF; background: rgba(8,24,64,0.85); padding: 6px 12px; border-radius: 14px 0 0 0">6.0s</span>
+          </div>
+          <div style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; overflow-wrap: anywhere">
+            <span style="font-family: Rubik, system-ui, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.3; display: block">Nipis Madu — Teh Lemon Madu</span>
+            <span style="font-size: 16px; font-weight: 500; color: #34405A; display: block">Nipis Madu</span>
+            <span style="font-size: 14px; color: #5A6680; display: block">Last aired 8 Dec 2026, 4:26</span>
+          </div>
+        </div>
+        <span style="font-family: Rubik, system-ui, sans-serif; font-size: 24px; font-weight: 700; display: block">23</span>
+        <span style="font-family: Rubik, system-ui, sans-serif; font-size: 22px; font-weight: 700; display: block">0h41m</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 14px; font-weight: 600; color: #1747A6; background: #E3ECFB; padding: 6px 12px; border-radius: 999px">MNC TV</span></div>
+      </div>
+      <div style="display: grid; grid-template-columns: minmax(480px, 1fr) 120px 150px 300px; align-items: center; column-gap: 40px; row-gap: 16px; padding: 20px 28px; overflow: hidden; background: #FFFFFF; border: 1px solid #E2E8F2; border-radius: 12px">
+        <div style="display: flex; align-items: center; gap: 28px; min-width: 0">
+          <div style="position: relative; flex: 0 0 auto; align-self: stretch; width: 300px; min-height: 192px; margin: -20px 0 -20px -28px; border-radius: 0; overflow: hidden; background: #0F1B3D">
+            <img src="images/leminerale.jpg" alt="Le Minerale TV spot still" style="width: 100%; height: 100%; object-fit: cover; display: block">
+            <span aria-label="Rank 7" style="position: absolute; left: 0; top: 0; width: 46px; height: 46px; border-radius: 0 0 22px 0; display: flex; align-items: center; justify-content: center; background: #1F5FD6; color: #FFFFFF; font-family: Rubik, system-ui, sans-serif; font-weight: 700; font-size: 19px; box-shadow: none">7</span>
+            <span style="position: absolute; right: 0; bottom: 0; font-size: 12px; font-weight: 600; color: #FFFFFF; background: rgba(8,24,64,0.85); padding: 6px 12px; border-radius: 14px 0 0 0">5.6s</span>
+          </div>
+          <div style="flex: 1 1 auto; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; overflow-wrap: anywhere">
+            <span style="font-family: Rubik, system-ui, sans-serif; font-weight: 700; font-size: 20px; line-height: 1.3; display: block">Le Minerale — Mineral water</span>
+            <span style="font-size: 16px; font-weight: 500; color: #34405A; display: block">Le Minerale</span>
+            <span style="font-size: 14px; color: #5A6680; display: block">Last aired 28 Nov 2026, 16:57</span>
+          </div>
+        </div>
+        <span style="font-family: Rubik, system-ui, sans-serif; font-size: 24px; font-weight: 700; display: block">4</span>
+        <span style="font-family: Rubik, system-ui, sans-serif; font-size: 22px; font-weight: 700; display: block">0h06m</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="font-size: 14px; font-weight: 600; color: #1747A6; background: #E3ECFB; padding: 6px 12px; border-radius: 999px">Metro TV</span></div>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <footer style="background: linear-gradient(180deg, #1B2150 0%, #10153A 100%); color: #FFFFFF; font-family: Rubik, system-ui, sans-serif; padding: 96px clamp(20px, 4vw, 64px) 48px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 56px 48px">
+      <div style="flex: 1 1 380px; max-width: 460px; display: flex; flex-direction: column; gap: 28px">
+        <a href="index.html" aria-label="SyncMedia home" style="align-self: flex-start"><img src="images/sync-logo-white.png" alt="SYNC" style="height: 46px; width: auto; display: block"></a>
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <span style="font-size: 26px; font-weight: 700">Stay Connected</span>
+          <p style="margin: 0; font-size: 17px; line-height: 1.55; color: #C9D2EA">Sign up for our newsletter to get the latest Indonesian TV advertising insights in your inbox.</p>
+        </div>
+        <form style="display: flex; margin: 0; max-width: 440px">
+          <label for="foot-email-top" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Work email</label>
+          <input id="foot-email-top" type="email" placeholder="Work Email*" style="flex: 1 1 auto; min-width: 0; border: 0; outline: none; background: rgba(255,255,255,0.1); color: #FFFFFF; font-family: Rubik, system-ui, sans-serif; font-size: 16px; padding: 16px 18px">
+          <button type="submit" style="flex: 0 0 auto; border: 0; cursor: pointer; background: #1F5FD6; color: #FFFFFF; font-family: Rubik, system-ui, sans-serif; font-size: 17px; font-weight: 700; padding: 16px 32px">Submit</button>
+        </form>
+      </div>
+      <div style="flex: 0 1 280px; display: flex; flex-direction: column; gap: 40px">
+        <div style="display: flex; flex-direction: column; gap: 18px">
+          <span style="font-size: 16px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #FFFFFF">Leaderboards</span>
+          <nav aria-label="Leaderboards" style="display: flex; flex-direction: column; gap: 14px">
+            <a href="top-ads.html" class="sm-foot" style="color: #C9D2EA; text-decoration: none; font-size: 17px; padding: 6px 0">Top Ads</a>
+            <a href="#browse-tv-ads" class="sm-foot" style="color: #C9D2EA; text-decoration: none; font-size: 17px; padding: 6px 0">Browse TV Ads</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 80px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.12); display: flex; flex-wrap: wrap; align-items: center; gap: 12px 48px; font-size: 15px; color: #C9D2EA">
+      <span>© SyncMedia 2026</span>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
