@@ -4,6 +4,7 @@ Static SyncMedia website showing Indonesian TV ad data from an AdWatch dashboard
 
 - `SyncMedia-website4/index.html`: home page
 - `SyncMedia-website4/top-ads.html`: Leaderboards page (video carousel, filters, ad table)
+- `SyncMedia-website4/brand.html?b=<brand>`: brand analytics (overall cards, daily TV spots, creatives). Opened by picking a brand in the header search (`js/brand-search.js`)
 - `SyncMedia-website4/data/leaderboard.js`: static data generated from the export
 - `dashboard-export/`: raw export (JSON/CSV) the data file is built from
 
