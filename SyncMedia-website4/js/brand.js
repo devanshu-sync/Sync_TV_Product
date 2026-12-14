@@ -233,11 +233,13 @@
   });
 
   // ---------- creatives ----------
-  var CRE_ROW = 4, cre = [];
+  var CRE_ROW = 4, cre = [], med = 0;
   function renderCreatives() {
     cre = ads.filter(function (a) { return a.video && C.perAd[a.id]; }).map(function (a) {
       var p = C.perAd[a.id]; return { a: a, spots: p.spots, air: p.air, first: p.first, last: p.last };
     }).sort(function (x, y) { return y.spots - x.spots; });
+    // TV Spot Index: compared with the median of all creatives (every brand) in the same dates and channels
+    med = SM_INDEX.median(D.ads, function (r) { return r[0] >= C.from && (state.ch === '' || r[1] === +state.ch); });
     $('cre-note').textContent = cre.length ? 'Matches the filters below, sorted by TV spots · hover to preview, click to play with sound' : '';
     var shown = state.allCre ? cre : cre.slice(0, CRE_ROW);
     $('cre').innerHTML = !cre.length ? '<div class="empty">No video creatives for ' + esc(brand) + ' with these filters.</div>' :
@@ -246,9 +248,10 @@
         return '<button type="button" class="cre" data-i="' + i + '" aria-label="Play ' + esc(title) + '">' +
           '<div class="m"><img src="' + esc(posterOf(a.video)) + '" alt="" loading="lazy" decoding="async">' +
           '<span class="p" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M2 1l11 7-11 7z" fill="currentColor"/></svg></span>' +
+          '<span class="x" title="TV Spot Index ' + Math.round(SM_INDEX.index(c.spots, med)) + '">' + SM_INDEX.label(c.spots, med) + '</span>' +
           '<span class="d">' + Math.round(a.dur) + 's</span></div>' +
           '<div class="b"><div class="t">' + esc(title) + '</div>' +
-          '<div class="s"><b>' + nf.format(c.spots) + '</b> spots · ' + fmtAir(c.air) + ' · ' + fmtDay(c.first) + ' – ' + fmtDay(c.last) + '</div></div></button>';
+          '<div class="s">' + fmtAir(c.air) + ' airtime' + ' · ' + fmtDay(c.first) + ' – ' + fmtDay(c.last) + '</div></div></button>';
       }).join('');
     var more = document.querySelector('.cre-more'); if (more) more.remove();
     if (cre.length > CRE_ROW) {
@@ -285,7 +288,7 @@
     var it = cre[+c.dataset.i]; stopPreview();
     mv.poster = posterOf(it.a.video); mv.src = it.a.video;
     $('modal-t').textContent = titleOf(it.a);
-    $('modal-s').textContent = nf.format(it.spots) + ' spots · ' + fmtAir(it.air) + ' airtime · ' + it.a.dur.toFixed(1) + 's';
+    $('modal-s').textContent = SM_INDEX.label(it.spots, med) + ' TV spots · ' + fmtAir(it.air) + ' airtime · ' + it.a.dur.toFixed(1) + 's';
     modal.classList.add('open'); mv.play().catch(function () {}); $('modal-x').focus();
     modal._from = c;
   });

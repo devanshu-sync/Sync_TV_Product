@@ -233,6 +233,7 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
 </div>
 
 <script src="data/leaderboard.js"></script>
+<script src="js/spot-index.js"></script>
 <script src="js/brand-search.js"></script>
 <script>
 (function () {
@@ -248,6 +249,7 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
   function posterOf(video) { return video.replace(/^videos\//, 'posters/').replace(/\.mp4$/, '.jpg'); }
   // channel name (as in the export) -> logo file in images/channels/; channels without a logo show their name
   var CH_LOGO = { 'RCTI': 'rcti.png', 'MNC TV': 'mnc-tv.png', 'GTV': 'gtv.png', 'iNews': 'inews.png', 'Metro TV': 'metro-tv.png', 'Trans TV': 'trans-tv.png', 'Trans 7': 'trans-7.png' };
+  var curMed = 0; // median TV spots of all creatives for the current dates and channels
   var state = { cat: 'All', from: 0, to: D.days.length - 1, ch: new Set(), q: '', sort: 'spots', shown: PAGE };
 
   // ---------- helpers ----------
@@ -278,6 +280,8 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
     });
     var key = state.sort;
     list.sort(function (x, y) { return (y[key] - x[key]) || (y.spots - x.spots) || x.a.brand.localeCompare(y.a.brand); });
+    // TV Spot Index compares against every creative in the same dates and channels (not narrowed by category or search)
+    curMed = SM_INDEX.median(D.ads, function (r) { return r[0] >= state.from && r[0] <= state.to && (anyCh || state.ch.has(r[1])); });
     return list;
   }
 
@@ -304,7 +308,7 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
         '<div class="meta"><span class="t">' + esc(title) + '</span>' +
         '<span class="b">' + esc(a.brand) + '</span></div>' +
       '</div>' +
-      '<span class="num">' + nf.format(item.spots) + '</span>' +
+      '<span class="num" title="TV Spot Index ' + Math.round(SM_INDEX.index(item.spots, curMed)) + ': TV spots compared with the median creative">' + SM_INDEX.label(item.spots, curMed) + '</span>' +
       '<span class="num air">' + fmtAir(item.air) + '</span>' +
       '<div class="chips">' + chips + '</div>' +
     '</div>';
@@ -465,12 +469,13 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
   // ---------- video modal ----------
   var modal = document.getElementById('modal'), mv = document.getElementById('modal-video');
   function openModal(id) {
-    var it = lastList.filter(function (x) { return x.a.id === id; })[0] || totalsById[id]; if (!it) return;
+    var inList = lastList.filter(function (x) { return x.a.id === id; })[0];
+    var it = inList || totalsById[id], med = inList ? curMed : median; if (!it) return;
     heroPause(true);
     mv.poster = posterOf(it.a.video);
     mv.src = it.a.video;
     document.getElementById('modal-t').textContent = it.a.brand + ' — ' + it.a.product;
-    document.getElementById('modal-s').textContent = nf.format(it.spots) + ' spots · ' + fmtAir(it.air) + ' airtime · ' + it.a.dur.toFixed(1) + 's';
+    document.getElementById('modal-s').textContent = SM_INDEX.label(it.spots, med) + ' TV spots · ' + fmtAir(it.air) + ' airtime · ' + it.a.dur.toFixed(1) + 's';
     modal.classList.add('open');
     mv.play().catch(function () {});
     document.getElementById('modal-x').focus();
@@ -489,9 +494,7 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
     totalsById[a.id] = t;
     return t;
   }).sort(function (x, y) { return y.spots - x.spots; });
-  var sortedSpots = allTotals.map(function (t) { return t.spots; }).sort(function (x, y) { return x - y; });
-  var mid = Math.floor(sortedSpots.length / 2);
-  var median = sortedSpots.length % 2 ? sortedSpots[mid] : (sortedSpots[mid - 1] + sortedSpots[mid]) / 2;
+  var median = SM_INDEX.median(D.ads);
 
   var HERO_N = 8, MIN_SLIDE = 8;          // ads in the carousel; minimum seconds on each
   var top = allTotals.slice(0, HERO_N);
@@ -546,9 +549,8 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
 
     document.getElementById('hero-rank').textContent = i + 1;
     document.getElementById('hero-title').textContent = t.a.brand + ' — ' + t.a.product;
-    var x = t.spots / median;
-    document.getElementById('hero-stat').innerHTML = '<b>' + (x >= 10 ? Math.round(x) : x.toFixed(1)) + '×</b>as many TV spots as the median ad on this leaderboard.';
-    document.getElementById('hero-meta').textContent = nf.format(t.spots) + ' TV spots · ' + fmtAir(t.air) + ' airtime · ' + t.nch + ' channel' + (t.nch === 1 ? '' : 's');
+    document.getElementById('hero-stat').innerHTML = '<b>' + SM_INDEX.label(t.spots, median) + '</b>as many TV spots as the median ad on this leaderboard.';
+    document.getElementById('hero-meta').textContent = fmtAir(t.air) + ' airtime · ' + t.nch + ' channel' + (t.nch === 1 ? '' : 's');
   }
 
   // progress + auto-advance (each ad shows for its length, at least MIN_SLIDE seconds)
