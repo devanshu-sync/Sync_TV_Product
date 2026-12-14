@@ -9,3 +9,6 @@
 
 # Duplicate of SyncMedia-website4/videos (the site serves its own copy)
 dashboard-export/videos/
+
+# Local secrets
+.env.local

@@ -140,7 +140,7 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
 .modal-x{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:20px;border:0;background:rgba(255,255,255,.9);font-size:22px;line-height:1;cursor:pointer;z-index:2}
 </style>
 </head>
-<body>
+<body data-auth-required="brand analytics">
 <div style="width: 100%; min-height: 100vh; background: #F6F8FC; font-family: Rubik, system-ui, sans-serif; color: #0F1B3D">
   <header style="position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 48px; padding: 26px clamp(20px, 4vw, 104px); background: rgba(255,255,255,0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(226,232,242,0.8)">
     <a href="index.html" aria-label="SyncMedia home" style="display: flex; align-items: center"><img src="images/sync-logo.png" alt="SYNC" style="height: 46px; width: auto; display: block; transform: translateY(10px)"></a>
@@ -154,7 +154,7 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
           <label for="ad-search-TopB" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search ads</label>
           <input id="ad-search-TopB" type="search" autocomplete="off" placeholder="Search ads from across top 10 Indonesian channels" style="flex: 1 1 auto; min-width: 0; border: 0; outline: none; background: transparent; font-family: Rubik, system-ui, sans-serif; font-size: 15px; color: #0F1B3D; padding: 6px 0">
         </form>
-        <a href="#login" class="sm-btn" style="display: inline-flex; align-items: center; padding: 12px 34px; background: #1F5FD6; color: #FFFFFF; font-size: 18px; font-weight: 700; letter-spacing: 0; text-transform: none">Log In</a>
+        <a href="login.html" id="sm-login" class="sm-btn" style="display: inline-flex; align-items: center; padding: 12px 34px; background: #1F5FD6; color: #FFFFFF; font-size: 18px; font-weight: 700; letter-spacing: 0; text-transform: none">Log In</a>
       </div>
     </div>
   </header>
@@ -282,6 +282,7 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
 
 <script src="data/leaderboard.js"></script>
 <script src="js/spot-index.js"></script>
+<script src="js/auth.js"></script>
 <script src="js/brand-search.js"></script>
 <script src="js/brand.js"></script>
 </body>

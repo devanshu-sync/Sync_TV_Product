@@ -42,7 +42,11 @@
   var shown = [], active = -1;
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function url(name) { return 'brand.html?b=' + encodeURIComponent(name); }
-  function go(name) { location.href = url(name); }
+  function go(name) {
+    // signed out: show the login popup (js/auth.js); after signing in it opens this brand
+    if (window.SM_AUTH && !window.SM_AUTH.user && window.SM_AUTH.prompt) { close(); window.SM_AUTH.prompt(name, url(name)); return; }
+    location.href = url(name);
+  }
 
   function render() {
     var q = input.value.trim().toLowerCase();

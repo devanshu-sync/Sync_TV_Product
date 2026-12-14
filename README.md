@@ -26,7 +26,28 @@ sh SyncMedia-website4/scripts/make_posters.sh
 ## Preview locally
 
 ```bash
-python3 -m http.server 8765 --directory SyncMedia-website4
+node scripts/dev-server.js
 ```
 
-Then open http://localhost:8765/
+Then open http://localhost:8765/. This serves the site and runs the `api/` sign-in
+functions the way Vercel does (a plain `python3 -m http.server` can't run them, so search stays locked).
+
+## Sign-in (Google SSO)
+
+Search and brand analytics need a login. Everyone else sees "Log in to access search".
+
+- Login is a small popup ("Welcome to SyncMedia, please log in to continue" + Continue with Google), opened by
+  Log In, Enter in search, picking a brand suggestion, or the locked brand page. `login.html` is the same card as a page, for direct links
+- `SyncMedia-website4/js/auth.js`: the popup, header account menu, search lock, brand-page lock
+- `api/auth/{session,google,logout,dev-login}.js`: Vercel functions; the session is a signed
+  httpOnly cookie (7 days), no database. Ported from the `google-auth-bundle` Next.js code.
+
+Setup, in Vercel → Project → Settings → Environment Variables (see `.env.auth.example`):
+
+1. `GOOGLE_CLIENT_ID`: Google Cloud Console → Credentials → OAuth client ID (Web application).
+   Add the site's URL (and `http://localhost:8765` for local testing) under *Authorized JavaScript origins*.
+2. `AUTH_SECRET`: `openssl rand -base64 32`. Required on Vercel; sign-in fails without it.
+3. Optional `AUTH_ALLOWED_DOMAINS=syncmedia.io` to allow only company accounts.
+
+Locally, without a client ID, the login page offers "Continue in dev mode". That bypass is
+refused on every Vercel deployment. The lock is on the pages; the ad data file itself is still public.
