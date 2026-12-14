@@ -43,8 +43,7 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function url(name) { return 'brand.html?b=' + encodeURIComponent(name); }
   function go(name) {
-    // signed out: go to the login page (js/auth.js); after signing in it opens this brand
-    if (window.SM_AUTH && !window.SM_AUTH.user && window.SM_AUTH.prompt) { close(); window.SM_AUTH.prompt(name, url(name)); return; }
+    // signed out too: the brand page opens blurred behind a "Please log in to continue" popup (js/auth.js)
     location.href = url(name);
   }
 

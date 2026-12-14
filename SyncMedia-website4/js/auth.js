@@ -1,9 +1,10 @@
 // Sign-in state for every page (Google SSO, see api/auth/*).
-// - Signed out, every way in goes to the full login page (login.html), which returns to where the
-//   visitor was: the header "Log In" button, Enter in the header search, picking a brand suggestion
-//   (returns to that brand's page), and the "Log in" button on the locked brand page.
+// - Signed out, the header "Log In" button and Enter in the header search go to the full login page
+//   (login.html), which returns to where the visitor was.
+// - Picking a brand suggestion opens that brand's page; signed out it shows blurred behind a lock
+//   popup whose green "Please log in to continue" button goes to the login page.
 // - Once signed in, "Log In" becomes an account menu and search works normally.
-// - Pages with <body data-auth-required="Feature name"> are hidden behind a sign-in card.
+// - Pages with <body data-auth-required="Feature name"> get that blur + lock popup when signed out.
 // Other scripts can read window.SM_AUTH.user (null when signed out), await SM_AUTH.ready, and call
 // SM_AUTH.prompt(label, next) to send the visitor to the login page.
 (function () {
@@ -16,8 +17,9 @@
 
   var css = document.createElement('style');
   css.textContent =
-    'body[data-auth-required]:not(.sm-authed) main{visibility:hidden}' +
-    'main[hidden]{display:none !important}' +
+    // signed out (and until we know): the page shows, blurred and not clickable, behind the lock popup
+    'body[data-auth-required]:not(.sm-authed) main{filter:blur(7px);pointer-events:none;user-select:none}' +
+    'body.sm-locked{overflow:hidden}' +
     '.sm-acct{position:relative;text-transform:none;letter-spacing:0}' +
     '.sm-acct>button{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border:1px solid #D5DEEE;border-radius:999px;background:#FFFFFF;font:600 15px Rubik,system-ui,sans-serif;color:#0F1B3D;cursor:pointer}' +
     '.sm-acct>button:hover{border-color:#1F5FD6}' +
@@ -28,16 +30,29 @@
     '.sm-menu .who b{display:block;font-size:15px;color:#0F1B3D}.sm-menu .who span{font-size:13px;color:#5A6680;word-break:break-all}' +
     '.sm-menu button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:8px;background:none;font:500 15px Rubik,system-ui,sans-serif;color:#0F1B3D;cursor:pointer}' +
     '.sm-menu button:hover{background:#E3ECFB}' +
-    '.sm-wall{display:flex;justify-content:center;padding:96px 20px 120px;font-family:Rubik,system-ui,sans-serif}' +
-    '.sm-wall .card{max-width:460px;text-align:center;padding:40px 36px;border:1px solid #E2E8F2;border-radius:16px;box-shadow:0 12px 32px rgba(15,27,61,.08);background:#FFFFFF}' +
-    '.sm-wall .ic{width:56px;height:56px;margin:0 auto 18px;border-radius:50%;background:#E3ECFB;display:flex;align-items:center;justify-content:center}' +
-    '.sm-wall h2{margin:0 0 10px;font-size:26px;color:#0F1B3D}' +
-    '.sm-wall p{margin:0 0 24px;font-size:16px;line-height:1.55;color:#34405A}' +
-    '.sm-wall a{display:inline-flex;padding:12px 34px;border-radius:999px;background:#1F5FD6;color:#FFFFFF;font-weight:700;font-size:17px}' +
-    '.sm-wall a:hover{background:#1747A6;color:#FFFFFF}';
+    '.sm-lock{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,27,61,.28);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-family:Rubik,system-ui,sans-serif;animation:sm-in .2s ease-out}' +
+    '.sm-lock .card{box-sizing:border-box;position:relative;width:min(440px,100%);text-align:center;padding:40px 36px 36px;border-radius:12px;background:#F5F6F8;box-shadow:0 24px 60px rgba(15,27,61,.25)}' +
+    '.sm-lock .x{position:absolute;top:18px;right:18px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#A3A9B4}' +
+    '.sm-lock .x:hover{background:#E6E8EC;color:#5A6680}' +
+    '.sm-lock .art{display:block;width:132px;height:auto;margin:0 auto 22px}' +
+    '.sm-lock h2{margin:0 0 10px;font-size:27px;font-weight:700;color:#2E3138}' +
+    '.sm-lock p{margin:0 auto 28px;max-width:330px;font-size:15px;line-height:1.55;color:#6B7280}' +
+    '.sm-lock .go{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:min(300px,100%);padding:16px 24px;border-radius:8px;background:#8BC34A;color:#FFFFFF;font-weight:700;font-size:18px;box-shadow:0 10px 22px rgba(139,195,74,.35)}' +
+    '.sm-lock .go:hover{background:#7CB342;color:#FFFFFF}' +
+    '.sm-lock .go:focus-visible{outline:3px solid #2E3138;outline-offset:3px}' +
+    '@keyframes sm-in{from{opacity:0}to{opacity:1}}';
   document.head.appendChild(css);
 
-  var LOCK = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F5FD6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
+  // padlock with a key on its ring, for the lock popup
+  var LOCK_ART = '<svg class="art" viewBox="0 0 140 130" aria-hidden="true">' +
+    '<path d="M38 58V38a28 28 0 0 1 56 0v20" fill="none" stroke="#A9D8F5" stroke-width="12" stroke-linecap="round"/>' +
+    '<ellipse cx="102" cy="40" rx="13" ry="9" fill="none" stroke="#9DB7C9" stroke-width="5" transform="rotate(25 102 40)"/>' +
+    '<rect x="96" y="58" width="11" height="52" rx="4" fill="#BFE3F8"/>' +
+    '<rect x="104" y="86" width="9" height="6" rx="2" fill="#BFE3F8"/><rect x="104" y="97" width="7" height="6" rx="2" fill="#BFE3F8"/>' +
+    '<circle cx="101.5" cy="56" r="16" fill="#BFE3F8"/><circle cx="101.5" cy="56" r="6" fill="#F5F6F8"/>' +
+    '<rect x="18" y="56" width="76" height="66" rx="12" fill="#4FB3EC"/>' +
+    '<circle cx="56" cy="84" r="8" fill="#E8F6FF"/><rect x="52.5" y="86" width="7" height="20" rx="3.5" fill="#E8F6FF"/>' +
+    '</svg>';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   // ---------- login page ----------
@@ -102,20 +117,25 @@
   }
 
   // ---------- whole-page gate (brand analytics) ----------
+  // Signed out, the page still loads but stays blurred behind a lock popup whose green button goes
+  // to the login page (and back here after signing in). The close button returns to the home page.
   function renderWall() {
     var feature = document.body.getAttribute('data-auth-required');
     if (feature === null) return;
     if (A.user) { document.body.classList.add('sm-authed'); return; }
     var main = document.querySelector('main');
-    if (!main) return;
-    var wall = document.createElement('section');
-    wall.className = 'sm-wall';
-    wall.innerHTML = '<div class="card"><div class="ic">' + LOCK + '</div>' +
-      '<h2>Log in to access ' + esc(feature || 'this feature') + '</h2>' +
+    if (main) { main.setAttribute('inert', ''); main.setAttribute('aria-hidden', 'true'); }
+    var lock = document.createElement('div');
+    lock.className = 'sm-lock';
+    lock.innerHTML = '<div class="card" role="dialog" aria-modal="true" aria-labelledby="sm-lock-h">' +
+      '<a class="x" href="index.html" aria-label="Close and go to the home page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>' +
+      LOCK_ART +
+      '<h2 id="sm-lock-h">Unlock ' + esc(feature || 'this page') + '</h2>' +
       '<p>Sign in with your Google account to see daily TV spots, channels and creatives for every brand.</p>' +
-      '<a href="' + esc(loginUrl()) + '">Log in</a></div>';
-    main.parentNode.insertBefore(wall, main);
-    main.hidden = true; // hidden, not removed: the page's own scripts (chart redraw on resize) still use it
+      '<a class="go" href="' + esc(loginUrl()) + '">Please log in to continue</a></div>';
+    document.body.appendChild(lock);
+    document.body.classList.add('sm-locked');
+    lock.querySelector('.go').focus();
   }
 
   function start() {
