@@ -421,7 +421,7 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
 
   var search = document.getElementById('ad-search-TopB'), t;
   search.addEventListener('input', function () {
-    if (window.SM_AUTH && !SM_AUTH.user) return; // signed out: Enter opens the login popup instead
+    if (window.SM_AUTH && !SM_AUTH.user) return; // signed out: Enter goes to the login page instead
     clearTimeout(t); t = setTimeout(function () { state.q = search.value; apply(); }, 120); });
   document.getElementById('search-form').addEventListener('submit', function (e) { e.preventDefault(); state.q = search.value; apply(); });
 
