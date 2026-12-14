@@ -17,6 +17,7 @@
   var css = document.createElement('style');
   css.textContent =
     'body[data-auth-required]:not(.sm-authed) main{visibility:hidden}' +
+    'main[hidden]{display:none !important}' +
     '.sm-acct{position:relative;text-transform:none;letter-spacing:0}' +
     '.sm-acct>button{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border:1px solid #D5DEEE;border-radius:999px;background:#FFFFFF;font:600 15px Rubik,system-ui,sans-serif;color:#0F1B3D;cursor:pointer}' +
     '.sm-acct>button:hover{border-color:#1F5FD6}' +
@@ -114,7 +115,7 @@
       '<p>Sign in with your Google account to see daily TV spots, channels and creatives for every brand.</p>' +
       '<a href="' + esc(loginUrl()) + '">Log in</a></div>';
     main.parentNode.insertBefore(wall, main);
-    main.remove(); // nothing on the page reads it once we've decided the visitor is signed out
+    main.hidden = true; // hidden, not removed: the page's own scripts (chart redraw on resize) still use it
   }
 
   function start() {

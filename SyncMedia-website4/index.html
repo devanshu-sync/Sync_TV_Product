@@ -33,7 +33,7 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
 .status{font-size:15px;color:#5A6680}
 
 /* Leaderboard */
-.grid{display:grid;grid-template-columns:minmax(480px,1fr) 120px 150px 300px;align-items:center;column-gap:40px;row-gap:16px}
+.grid{display:grid;grid-template-columns:minmax(480px,1fr) 120px 300px;align-items:center;column-gap:40px;row-gap:16px}
 .thead{padding:22px 28px;background:#1F5FD6;border-radius:8px}
 .thead span{font-weight:700;font-size:18px;color:#FFFFFF}
 .ad{padding:20px 28px;overflow:hidden;background:#FFFFFF;border:1px solid #E2E8F2;border-radius:12px}
@@ -62,7 +62,6 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
 .meta .c{font-size:13px;font-weight:600;color:#5A6680;background:#F1F4F9;padding:4px 10px;border-radius:999px}
 .meta .l{font-size:14px;color:#5A6680}
 .num{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
-.num.air{font-size:22px}
 .num small{display:block;margin-top:6px;font-size:13px;font-weight:500;color:#5A6680}
 .chips{display:grid;grid-template-columns:repeat(3,84px);gap:12px 14px;align-items:center}
 .chips .lg{height:26px;display:flex;align-items:center;justify-content:center}
@@ -140,7 +139,7 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
     <div class="hero-shade" aria-hidden="true"></div>
     <div class="hero-in">
       <div class="hero-head">
-        <h1>Explore Indonesia's Most Popular TV Ads</h1>
+        <h1>Explore Indonesia's Most Aired TV Ads</h1>
       </div>
       <div class="hero-feature">
         <span class="hero-rank" id="hero-rank" aria-hidden="true">1</span>
@@ -183,7 +182,7 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
     <div style="overflow-x: auto; padding: 16px 24px; margin: -16px -24px">
       <div id="board" style="min-width: 1160px; display: flex; flex-direction: column; gap: 16px">
         <div class="grid thead">
-          <span>Brand Ad</span><span>TV Spots</span><span>Airtime</span><span>Channels</span>
+          <span>Brand Ad</span><span>TV Spots</span><span>Channels</span>
         </div>
         <div id="rows" style="display: flex; flex-direction: column; gap: 16px"></div>
       </div>
@@ -309,7 +308,6 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
         '<span class="b">' + esc(a.brand) + '</span></div>' +
       '</div>' +
       '<span class="num" title="TV Spot Index ' + Math.round(SM_INDEX.index(item.spots, curMed)) + ': TV spots compared with the median creative">' + SM_INDEX.label(item.spots, curMed) + '</span>' +
-      '<span class="num air">' + fmtAir(item.air) + '</span>' +
       '<div class="chips">' + chips + '</div>' +
     '</div>';
   }
