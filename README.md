@@ -38,7 +38,7 @@ Search and brand analytics need a login. Everyone else sees "Log in to access se
 
 - `SyncMedia-website4/login.html`: the login page ("Welcome to SyncMedia, please log in to continue" + Continue with Google,
   illustration on the side). Log In and Enter in search go here. Picking a brand opens its page,
-  blurred behind a lock popup ("Please log in to continue") until the visitor signs in
+  blurred behind a lock popup (orange "Continue" button) until the visitor signs in
 - `SyncMedia-website4/js/auth.js`: header account menu, search lock, brand-page lock
 - `api/auth/{session,google,logout,dev-login}.js`: Vercel functions; the session is a signed
   httpOnly cookie (7 days), no database. Ported from the `google-auth-bundle` Next.js code.

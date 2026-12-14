@@ -2,7 +2,7 @@
 // - Signed out, the header "Log In" button and Enter in the header search go to the full login page
 //   (login.html), which returns to where the visitor was.
 // - Picking a brand suggestion opens that brand's page; signed out it shows blurred behind a lock
-//   popup whose green "Please log in to continue" button goes to the login page.
+//   popup whose orange "Continue" button goes to the login page.
 // - Once signed in, "Log In" becomes an account menu and search works normally.
 // - Pages with <body data-auth-required="Feature name"> get that blur + lock popup when signed out.
 // Other scripts can read window.SM_AUTH.user (null when signed out), await SM_AUTH.ready, and call
@@ -37,8 +37,8 @@
     '.sm-lock .art{display:block;width:132px;height:auto;margin:0 auto 22px}' +
     '.sm-lock h2{margin:0 0 10px;font-size:27px;font-weight:700;color:#2E3138}' +
     '.sm-lock p{margin:0 auto 28px;max-width:330px;font-size:15px;line-height:1.55;color:#6B7280}' +
-    '.sm-lock .go{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:min(300px,100%);padding:16px 24px;border-radius:8px;background:#8BC34A;color:#FFFFFF;font-weight:700;font-size:18px;box-shadow:0 10px 22px rgba(139,195,74,.35)}' +
-    '.sm-lock .go:hover{background:#7CB342;color:#FFFFFF}' +
+    '.sm-lock .go{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:min(300px,100%);padding:16px 24px;border-radius:999px;background:#E35D0B;color:#FFFFFF;font-weight:700;font-size:19px;box-shadow:0 10px 22px rgba(227,93,11,.3)}' +
+    '.sm-lock .go:hover{background:#C44F07;color:#FFFFFF}' +
     '.sm-lock .go:focus-visible{outline:3px solid #2E3138;outline-offset:3px}' +
     '@keyframes sm-in{from{opacity:0}to{opacity:1}}';
   document.head.appendChild(css);
@@ -117,7 +117,7 @@
   }
 
   // ---------- whole-page gate (brand analytics) ----------
-  // Signed out, the page still loads but stays blurred behind a lock popup whose green button goes
+  // Signed out, the page still loads but stays blurred behind a lock popup whose orange "Continue" button goes
   // to the login page (and back here after signing in). The close button returns to the home page.
   function renderWall() {
     var feature = document.body.getAttribute('data-auth-required');
@@ -132,7 +132,7 @@
       LOCK_ART +
       '<h2 id="sm-lock-h">Unlock ' + esc(feature || 'this page') + '</h2>' +
       '<p>Sign in with your Google account to see daily TV spots, channels and creatives for every brand.</p>' +
-      '<a class="go" href="' + esc(loginUrl()) + '">Please log in to continue</a></div>';
+      '<a class="go" href="' + esc(loginUrl()) + '">Continue</a></div>';
     document.body.appendChild(lock);
     document.body.classList.add('sm-locked');
     lock.querySelector('.go').focus();
