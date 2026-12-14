@@ -79,7 +79,7 @@
       '<div class="gsi" aria-live="polite"></div>' +
       '<div class="busy" role="status" hidden>Signing you in…</div>' +
       '<div class="msg" role="alert"></div>' +
-      '<p class="fine">We only use your Google name and email to sign you in.</p></div>';
+      '<p class="fine">We use your Google name and email to sign you in and keep a short log of sign-ins.</p></div>';
     document.body.appendChild(modal);
     modal.querySelector('.x').addEventListener('click', closeLogin);
     modal.addEventListener('mousedown', function (e) { if (e.target === modal) closeLogin(); });
