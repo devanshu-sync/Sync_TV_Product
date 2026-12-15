@@ -33,12 +33,12 @@
     '.sm-lock{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,27,61,.28);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);font-family:Rubik,system-ui,sans-serif;animation:sm-in .2s ease-out}' +
     '.sm-lock .card{box-sizing:border-box;position:relative;width:min(440px,100%);text-align:center;padding:40px 36px 36px;border-radius:12px;overflow:hidden;isolation:isolate;background:#F5F6F8;box-shadow:0 24px 60px rgba(15,27,61,.25)}' +
     // the sky-and-hill illustration sits faintly behind the popup's content
-    '.sm-lock .card::before{content:"";position:absolute;inset:0;z-index:-1;background:url(images/lock-bg.jpg) center 62%/cover no-repeat;opacity:.38}' +
+    '.sm-lock .card::before{content:"";position:absolute;inset:0;z-index:-1;background:url(images/lock-bg.jpg) center 62%/cover no-repeat;opacity:.6}' +
     '.sm-lock .x{position:absolute;top:18px;right:18px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:#A3A9B4}' +
     '.sm-lock .x:hover{background:#E6E8EC;color:#5A6680}' +
     '.sm-lock .art{display:block;width:132px;height:auto;margin:0 auto 22px}' +
     '.sm-lock h2{margin:0 0 10px;font-size:27px;font-weight:700;color:#2E3138}' +
-    '.sm-lock p{margin:0 auto 28px;max-width:330px;font-size:15px;line-height:1.55;color:#6B7280}' +
+    '.sm-lock p{margin:0 auto 28px;max-width:330px;font-size:15px;line-height:1.55;color:#3F4652}' +
     '.sm-lock .go{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:min(300px,100%);padding:16px 24px;border-radius:999px;background:#E35D0B;color:#FFFFFF;font-weight:700;font-size:19px;box-shadow:0 10px 22px rgba(227,93,11,.3)}' +
     '.sm-lock .go:hover{background:#C44F07;color:#FFFFFF}' +
     '.sm-lock .go:focus-visible{outline:3px solid #2E3138;outline-offset:3px}' +
@@ -51,7 +51,7 @@
     '<ellipse cx="102" cy="40" rx="13" ry="9" fill="none" stroke="#9DB7C9" stroke-width="5" transform="rotate(25 102 40)"/>' +
     '<rect x="96" y="58" width="11" height="52" rx="4" fill="#BFE3F8"/>' +
     '<rect x="104" y="86" width="9" height="6" rx="2" fill="#BFE3F8"/><rect x="104" y="97" width="7" height="6" rx="2" fill="#BFE3F8"/>' +
-    '<circle cx="101.5" cy="56" r="16" fill="#BFE3F8"/><circle cx="101.5" cy="56" r="6" fill="#E3EDF3"/>' +
+    '<circle cx="101.5" cy="56" r="16" fill="#BFE3F8"/><circle cx="101.5" cy="56" r="6" fill="#D9E8F1"/>' +
     '<rect x="18" y="56" width="76" height="66" rx="12" fill="#4FB3EC"/>' +
     '<circle cx="56" cy="84" r="8" fill="#E8F6FF"/><rect x="52.5" y="86" width="7" height="20" rx="3.5" fill="#E8F6FF"/>' +
     '</svg>';
