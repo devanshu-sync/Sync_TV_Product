@@ -1,0 +1,50 @@
+/* Header and footer shared by the pages. Linked after each page's own styles. */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* header */
+.site-head{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:16px 48px;padding:26px clamp(20px,4vw,104px);background:#FFFFFF;border-bottom:1px solid rgba(226,232,242,.8)}
+.site-head .logo{display:flex;align-items:center}
+.site-head .logo img{height:46px;width:auto;display:block;transform:translateY(10px)}
+.sm-nav{min-width:0;flex:1 1 520px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px clamp(40px,4vw,64px);font-size:15px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#1E2A52}
+.main-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px clamp(40px,4vw,64px)}
+.main-nav a{display:flex;align-items:center;gap:12px;padding:12px 0;color:#1E2A52}
+.main-nav a.active{color:#1F5FD6}
+.main-nav a:hover{color:#1F5FD6}
+.head-right{min-width:0;flex:1 1 420px;display:flex;align-items:center;justify-content:flex-end;gap:28px}
+.site-head .search{position:relative;min-width:0;flex:1 1 360px;max-width:480px;display:flex;align-items:center;gap:12px;margin:0;padding:3px 18px 3px 16px;background:#FFFFFF;border:1px solid #1F5FD6;border-radius:999px;text-transform:none;letter-spacing:0}
+.search svg{flex:0 0 auto}
+.search input{flex:1 1 auto;min-width:0;width:100%;border:0;outline:none;background:transparent;font-family:Rubik,system-ui,sans-serif;font-size:15px;color:#0F1B3D;padding:6px 0}
+.sm-btn{display:inline-flex;white-space:nowrap;flex:0 0 auto;align-items:center;padding:12px 34px;background:#1F5FD6;color:#FFFFFF;font-size:18px;font-weight:700;letter-spacing:0;text-transform:none}
+.sm-btn:hover{color:#FFFFFF;background:#1747A6}
+
+/* footer */
+.site-foot{background:linear-gradient(180deg,#1B2150 0%,#10153A 100%);color:#FFFFFF;font-family:Rubik,system-ui,sans-serif;padding:96px clamp(20px,4vw,64px) 48px}
+.foot-brand{max-width:460px;display:flex;flex-direction:column;gap:28px}
+.foot-brand>a{align-self:flex-start}.foot-brand img{height:46px;width:auto;display:block}
+.foot-news{display:flex;flex-direction:column;gap:14px}
+.foot-news .h{font-size:26px;font-weight:700}
+.foot-bottom{margin-top:80px;padding-top:28px;border-top:1px solid rgba(255,255,255,.12);font-size:15px;color:#C9D2EA}
+@media (max-width:600px){.head-right{gap:12px}.sm-btn{padding:10px 20px;font-size:16px}}
+
+/* About link in the header: title case, thin gray */
+.main-nav a{text-transform:none;letter-spacing:0;font-weight:400;color:#3F4658}
+.main-nav a:hover,.main-nav a.active{color:#1E2433}
+
+/* footer: the website link under "Stay Connected" */
+.foot-site{align-self:flex-start;font-size:17px;color:#C9D2EA;text-decoration:none;border-bottom:1px solid rgba(201,210,234,.4)}
+.foot-site:hover{color:#FFFFFF;border-bottom-color:#FFFFFF}
+
+/* home and About (both have a dark picture behind the header): the header floats on the banner with no strip behind it; solid white comes in with the
+   scrolling (--s) and the white text turns dark (.white removed); see js/header.js */
+.site-head.floating{position:fixed;left:0;right:0;border-bottom-color:transparent;transition:background-color .15s linear}
+.site-head.floating{background-color:rgba(255,255,255,var(--s,0))}
+.light .logo{position:relative}
+.light .logo img{transition:opacity .35s ease}
+.light .logo .logo-w{position:absolute;left:0;top:0;opacity:0}
+.white .logo img{opacity:0}.white .logo .logo-w{opacity:1}
+.light .main-nav a,.light .main-nav svg path,.light .search,.light .search>svg,.light .search input{transition:color .35s ease,fill .35s ease,stroke .35s ease,background-color .35s ease,border-color .35s ease,text-shadow .35s ease}
+.white .main-nav a,.white .main-nav a:hover{color:#FFFFFF;text-shadow:0 1px 8px rgba(8,14,40,.6)}
+.white .main-nav svg path{fill:#FFFFFF}
+.white .search{background:rgba(8,14,40,.3);border-color:rgba(255,255,255,.8)}
+.white .search>svg{stroke:#FFFFFF}
+.white .search input{color:#FFFFFF}.white .search input::placeholder{color:#FFFFFF;opacity:.9}
+.sm-nav a.sm-btn:hover{color:#FFFFFF}
