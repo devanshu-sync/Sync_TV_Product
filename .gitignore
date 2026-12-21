@@ -12,3 +12,6 @@ dashboard-export/videos/
 
 # Local secrets
 .env.local
+
+# Installed packages
+node_modules/

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SyncMedia — Contact us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}a{text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cu-split [hidden]{display:none}
+/* Contact us page: a simple light form on the left, road picture on the right */
+.cu-split{display:grid;grid-template-columns:minmax(520px,55%) 1fr;min-height:100vh;background:#FFFFFF;font-family:Rubik,system-ui,sans-serif;color:#0F1B3D}
+.cu-left{padding:36px clamp(28px,5vw,80px) 64px;min-width:0}
+.cu-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px}
+.cu-logo img{height:46px;width:auto;display:block}
+.cu-x{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid #D5DEEE;background:#FFFFFF;color:#0F1B3D;cursor:pointer}
+.cu-x:hover{border-color:#1F5FD6}
+.cu-body{max-width:640px}
+.cu-body h1{margin:0 0 36px;font-size:clamp(40px,4vw,56px);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+
+.cu-form{display:grid;grid-template-columns:1fr 1fr;gap:24px 28px}
+.cu-f{min-width:0}
+.cu-f.wide,.cu-foot.wide{grid-column:1 / -1}
+.cu-f input,.cu-f textarea{width:100%;box-sizing:border-box;font:400 18px Rubik,system-ui,sans-serif;color:#0F1B3D;background:#F1F4FA;border:1px solid transparent;border-radius:0;padding:20px 22px;outline:none}
+.cu-f textarea{resize:vertical;min-height:120px;line-height:1.5}
+.cu-f input::placeholder,.cu-f textarea::placeholder{color:#6B7489}
+.cu-f input:focus,.cu-f textarea:focus{border-color:#1F5FD6;background:#FFFFFF}
+.cu-dd{position:relative}
+.cu-dd-btn{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;font:400 18px Rubik,system-ui,sans-serif;color:#0F1B3D;background:#F1F4FA;border:1px solid transparent;border-radius:0;padding:20px 22px;text-align:left;cursor:pointer;outline:none}
+.cu-dd.is-empty .cu-dd-btn{color:#6B7489}
+.cu-dd-btn:focus-visible,.cu-dd.open .cu-dd-btn{border-color:#1F5FD6;background:#FFFFFF}
+.cu-dd-val{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cu-dd-arrow{flex:none;color:#0F1B3D;transition:transform .15s}
+.cu-dd.open .cu-dd-arrow{transform:rotate(180deg)}
+.cu-dd-list{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#FFFFFF;border:1px solid #DCE3F0;box-shadow:0 14px 32px rgba(15,27,61,.14);max-height:300px;overflow:auto;outline:none}
+.cu-dd-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;font-size:16px;color:#0F1B3D;cursor:pointer}
+.cu-dd-opt.active{background:#EEF3FC}
+.cu-dd-opt.sel{color:#1F5FD6;font-weight:500}
+.cu-f.bad .cu-dd-btn{background:#FDECEC;border-color:#F3B8B5}
+.cu-f.bad input{background:#FDECEC;border-color:#F3B8B5}
+.cu-err{margin:10px 0 0;color:#D14B3F;font-size:15px;font-weight:600;line-height:1.4}
+
+.cu-foot{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:4px}
+.cu-foot .cu-err{margin:0}
+.cu-btn{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;background:#1F5FD6;color:#FFFFFF;font:700 18px Rubik,system-ui,sans-serif;padding:16px 44px}
+.cu-btn:hover{background:#1747A6;color:#FFFFFF}
+.cu-btn:disabled{opacity:.6;cursor:default}
+.contact-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+.cu-done h2{margin:0 0 14px;font-size:26px;font-weight:700}
+.cu-done p{margin:0 0 28px;font-size:18px;line-height:1.6;color:#34405A}
+.cu-done-act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.cu-link{background:none;border:0;padding:0;font:600 17px Rubik,system-ui,sans-serif;color:#1F5FD6;cursor:pointer;text-decoration:underline}
+
+.cu-right{position:sticky;top:0;height:100vh;overflow:hidden;background:#3F6FA8}
+.cu-right img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+
+@media (max-width:1000px){.cu-split{grid-template-columns:1fr}.cu-right{display:none}}
+@media (max-width:640px){
+  .cu-left{padding:24px 20px 48px}
+  .cu-form{grid-template-columns:1fr;gap:18px}
+  .cu-x{width:44px;height:44px}
+}
+</style>
+</head>
+<body>
+<div class="cu-split">
+  <main class="cu-left">
+    <div class="cu-top">
+      <a class="cu-logo" href="index.html" aria-label="SyncMedia home"><img src="images/sync-logo.png" alt="SYNC"></a>
+      <button type="button" class="cu-x" id="cu-close" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="cu-body">
+      <h1>Contact Us</h1>
+      <div class="cu-done" id="cu-done" role="status" hidden>
+        <h2>Thanks, we got your message</h2>
+        <p>We've sent a confirmation to your inbox and someone from our team will reply within one business day. If you don't see the email in a few minutes, check your spam folder.</p>
+        <div class="cu-done-act">
+          <a class="cu-btn" href="index.html">Back to SyncMedia</a>
+          <button type="button" class="cu-link" id="cu-again">Send another message</button>
+        </div>
+      </div>
+      <form class="cu-form" id="cu-form" method="post" novalidate>
+          <div class="cu-f" data-f="firstName">
+            <label for="cu-firstName" class="sr">First name (required)</label>
+            <input id="cu-firstName" name="firstName" type="text" maxlength="60" autocomplete="given-name" placeholder="First name*" aria-required="true">
+          </div>
+          <div class="cu-f" data-f="lastName">
+            <label for="cu-lastName" class="sr">Last name (required)</label>
+            <input id="cu-lastName" name="lastName" type="text" maxlength="60" autocomplete="family-name" placeholder="Last name*" aria-required="true">
+          </div>
+          <div class="cu-f" data-f="email">
+            <label for="cu-email" class="sr">Work email (required)</label>
+            <input id="cu-email" name="email" type="email" maxlength="200" autocomplete="email" placeholder="Work email*" aria-required="true">
+          </div>
+          <div class="cu-f" data-f="company">
+            <label for="cu-company" class="sr">Company name (required)</label>
+            <input id="cu-company" name="company" type="text" maxlength="120" autocomplete="organization" placeholder="Company name*" aria-required="true">
+          </div>
+          <div class="cu-f wide" data-f="jobTitle">
+            <label for="cu-jobTitle" class="sr">Job title (required)</label>
+            <input id="cu-jobTitle" name="jobTitle" type="text" maxlength="100" autocomplete="organization-title" placeholder="Job title*" aria-required="true">
+          </div>
+          <div class="cu-f pick" data-f="role">
+            <div class="cu-dd is-empty">
+              <button type="button" id="cu-role" class="cu-dd-btn" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="cu-role-list" aria-label="What best describes you? (required)" aria-required="true"><span class="cu-dd-val">What best describes you?*</span><svg class="cu-dd-arrow" width="14" height="9" viewBox="0 0 14 9" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <ul class="cu-dd-list" id="cu-role-list" role="listbox" aria-label="What best describes you?" hidden><li id="cu-role-o0" role="option" aria-selected="false" class="cu-dd-opt">Advertiser</li><li id="cu-role-o1" role="option" aria-selected="false" class="cu-dd-opt">Agency</li><li id="cu-role-o2" role="option" aria-selected="false" class="cu-dd-opt">Broadcaster / Publisher</li><li id="cu-role-o3" role="option" aria-selected="false" class="cu-dd-opt">Other</li></ul>
+            </div>
+          </div>
+          <div class="cu-f pick" data-f="interest">
+            <div class="cu-dd is-empty">
+              <button type="button" id="cu-interest" class="cu-dd-btn" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="cu-interest-list" aria-label="I'm interested in (required)" aria-required="true"><span class="cu-dd-val">I'm interested in*</span><svg class="cu-dd-arrow" width="14" height="9" viewBox="0 0 14 9" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+              <ul class="cu-dd-list" id="cu-interest-list" role="listbox" aria-label="I'm interested in" hidden><li id="cu-interest-o0" role="option" aria-selected="false" class="cu-dd-opt">Cross-Media Measurement</li><li id="cu-interest-o1" role="option" aria-selected="false" class="cu-dd-opt">Outcomes Measurement</li><li id="cu-interest-o2" role="option" aria-selected="false" class="cu-dd-opt">Media Optimisation</li><li id="cu-interest-o3" role="option" aria-selected="false" class="cu-dd-opt">Broadcaster Reporting</li><li id="cu-interest-o4" role="option" aria-selected="false" class="cu-dd-opt">Case Study / Proof of Concept</li><li id="cu-interest-o5" role="option" aria-selected="false" class="cu-dd-opt">Other</li></ul>
+            </div>
+          </div>
+          <div class="cu-f wide">
+            <label for="cu-message" class="sr">How can we help?</label>
+            <textarea id="cu-message" name="message" rows="4" maxlength="2000" placeholder="How can we help?"></textarea>
+          </div>
+          <!-- honeypot: hidden from people, bots fill it in -->
+          <input class="contact-hp" tabindex="-1" autocomplete="off" aria-hidden="true" name="website">
+          <div class="cu-foot wide">
+            <p class="cu-err" id="cu-error" role="alert" hidden></p>
+            <button type="submit" class="cu-btn" id="cu-submit">Submit</button>
+          </div>
+      </form>
+    </div>
+  </main>
+  <aside class="cu-right" aria-hidden="true"><img src="images/login-road.jpg" alt=""></aside>
+</div>
+<script src="js/contact.js"></script>
+</body>
+</html>

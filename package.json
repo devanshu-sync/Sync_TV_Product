@@ -1,0 +1,11 @@
+{
+  "name": "sync-tv-product",
+  "private": true,
+  "description": "Static SyncMedia site; the only dependency is for api/contact.js",
+  "scripts": {
+    "start": "node scripts/dev-server.js"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.8"
+  }
+}

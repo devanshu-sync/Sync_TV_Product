@@ -3,7 +3,8 @@
 Static SyncMedia website showing Indonesian TV ad data from an AdWatch dashboard export.
 
 - `SyncMedia-website4/index.html`: home page = Leaderboards (video carousel, filters, ad table)
-- `SyncMedia-website4/about.html`: About (the former marketing home page)
+- `SyncMedia-website4/about.html`: About
+- `SyncMedia-website4/contact.html`: Contact us; the form is emailed by `api/contact.js` (needs a mail server, see `.env.auth.example`)
 - `SyncMedia-website4/top-ads.html`: redirect to `index.html`, so old Leaderboards links keep working
 - `SyncMedia-website4/brand.html?b=<brand>`: brand analytics (overall cards, daily TV spots, creatives). Opened by picking a brand in the header search (`js/brand-search.js`)
 - `SyncMedia-website4/data/leaderboard.js`: static data generated from the export
@@ -26,6 +27,7 @@ sh SyncMedia-website4/scripts/make_posters.sh
 ## Preview locally
 
 ```bash
+npm install
 node scripts/dev-server.js
 ```
 
