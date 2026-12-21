@@ -1,6 +1,8 @@
 // Tiny request/response helpers (work on Vercel and in scripts/dev-server.js).
 // Files under api/_lib are not routes on Vercel.
-const IS_DEPLOYED = !!process.env.VERCEL;
+// Deployed = on Vercel or in the Docker image (NODE_ENV=production): there, a missing mail server
+// is an error instead of a dry run.
+const IS_DEPLOYED = !!process.env.VERCEL || process.env.NODE_ENV === 'production';
 
 async function readJson(req) {
   if (req.body !== undefined) return typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};

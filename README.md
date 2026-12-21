@@ -34,6 +34,23 @@ node scripts/dev-server.js
 Then open http://localhost:8765/. This serves the site and runs the `api/`
 functions the way Vercel does.
 
+## Deploy with Docker
+
+Any Linux server with Docker. The image holds the site and `api/`; mail settings stay in `.env` on the server.
+
+```bash
+cp .env.example .env        # fill in the mail server for the contact form
+docker compose up -d --build
+docker compose ps           # STATUS should read "healthy"
+```
+
+The site is then on `127.0.0.1:8765`, reachable only from the server itself. To put it on a domain with
+HTTPS, install [`deploy/nginx.conf`](deploy/nginx.conf) following the steps at the top of that file.
+If nginx runs on another machine, set `PUBLISH_PORT=<private IP>:8765` in `.env` and allow only that machine
+in the firewall or security group.
+
+Update: `git pull && docker compose up -d --build`. Logs: `docker compose logs -f site`.
+
 ## Brand analytics
 
 `brand.html` shows a blurred demo dashboard behind a popup that says to contact us. Its charts are random demo
