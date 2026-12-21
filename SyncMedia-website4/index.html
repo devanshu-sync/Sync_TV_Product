@@ -20,7 +20,6 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
 .pop label,.pop button.opt{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:10px 12px;border:0;background:none;border-radius:8px;font:500 15px Rubik,system-ui,sans-serif;color:#0F1B3D;cursor:pointer;text-align:left}
 .pop label:hover,.pop button.opt:hover{background:#F1F5FC}
 .pop button.opt[aria-checked="true"]{color:#1F5FD6;font-weight:700;background:#E3ECFB}
-.pop .cnt{margin-left:auto;color:#5A6680;font-size:13px;font-variant-numeric:tabular-nums}
 .pop input[type=checkbox]{accent-color:#1F5FD6;width:16px;height:16px}
 .pop .row{display:flex;gap:8px;padding:8px 12px;align-items:center;font:500 14px Rubik,system-ui,sans-serif;color:#34405A}
 .pop input[type=date]{font:500 14px Rubik,system-ui,sans-serif;border:1px solid #C9D4E8;border-radius:6px;padding:6px 8px;color:#0F1B3D}
@@ -248,7 +247,6 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
   D.ads = D.ads.filter(function (a) { return !!a.video; });
 
   var PAGE = 20;
-  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var nf = new Intl.NumberFormat('en-US');
   // still image made from each video by scripts/make_posters.sh (videos/x.mp4 -> posters/x.jpg)
   function posterOf(video) { return video.replace(/^videos\//, 'posters/').replace(/\.mp4$/, '.jpg'); }
@@ -258,7 +256,6 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
 
   // ---------- helpers ----------
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function fmtDay(i, withYear) { var p = D.days[i].split('-'); return (+p[2]) + ' ' + MONTHS[+p[1] - 1] + (withYear ? ' ' + p[0] : ''); }
   function fmtAir(s) { var h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60); if (m === 60) { h++; m = 0; } return h + 'h' + String(m).padStart(2, '0') + 'm'; }
 
   // ---------- aggregation for current filters ----------
@@ -353,9 +350,8 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
     var counts = {};
     D.ads.forEach(function (a) { a.r.forEach(function (r) { counts[a.category] = (counts[a.category] || 0) + r[2]; }); });
     var cats = Object.keys(counts).sort(function (x, y) { return counts[y] - counts[x]; });
-    var total = cats.reduce(function (s, c) { return s + counts[c]; }, 0);
-    document.getElementById('p-cat').innerHTML = [['All', total]].concat(cats.map(function (c) { return [c, counts[c]]; })).map(function (c) {
-      return '<button type="button" class="opt" role="option" data-cat="' + esc(c[0]) + '" aria-checked="' + (state.cat === c[0]) + '">' + esc(c[0]) + '<span class="cnt">' + nf.format(c[1]) + '</span></button>';
+    document.getElementById('p-cat').innerHTML = ['All'].concat(cats).map(function (c) {
+      return '<button type="button" class="opt" role="option" data-cat="' + esc(c) + '" aria-checked="' + (state.cat === c) + '">' + esc(c) + '</button>';
     }).join('');
   }
 
@@ -368,7 +364,7 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
     });
     document.getElementById('p-date').innerHTML = presets.map(function (p) {
       var on = state.from === p[1] && state.to === p[2];
-      return '<button type="button" class="opt" role="option" data-label="' + p[0] + '" data-from="' + p[1] + '" data-to="' + p[2] + '" aria-checked="' + on + '">' + p[0] + '<span class="cnt">' + fmtDay(p[1]) + ' – ' + fmtDay(p[2]) + '</span></button>';
+      return '<button type="button" class="opt" role="option" data-label="' + p[0] + '" data-from="' + p[1] + '" data-to="' + p[2] + '" aria-checked="' + on + '">' + p[0] + '</button>';
     }).join('');
   }
 
@@ -377,7 +373,7 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
     D.ads.forEach(function (a) { a.r.forEach(function (r) { counts[r[1]] = (counts[r[1]] || 0) + r[2]; }); });
     var idx = Object.keys(counts).map(Number).sort(function (x, y) { return counts[y] - counts[x]; });
     document.getElementById('p-ch').innerHTML = idx.map(function (i) {
-      return '<label><input type="checkbox" data-ch="' + i + '"' + (state.ch.has(i) ? ' checked' : '') + '>' + esc(D.channels[i]) + '<span class="cnt">' + nf.format(counts[i]) + '</span></label>';
+      return '<label><input type="checkbox" data-ch="' + i + '"' + (state.ch.has(i) ? ' checked' : '') + '>' + esc(D.channels[i]) + '</label>';
     }).join('') + '<hr><button type="button" class="lnk" data-ch-all>All channels</button>';
   }
 
