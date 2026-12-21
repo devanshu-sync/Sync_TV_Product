@@ -1,4 +1,5 @@
-// Brand suggestions for the header search box. Picking a brand opens brand.html?b=<brand>.
+// Brand suggestions for the header search box. Picking a brand filters the table on home, and opens
+// brand.html?b=<brand> on the other pages.
 // Needs data/leaderboard.js (window.SM_DATA) loaded first.
 (function () {
   var D = window.SM_DATA;
@@ -39,9 +40,11 @@
   var shown = [], active = -1;
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function url(name) { return 'brand.html?b=' + encodeURIComponent(name); }
+  // on home a picked brand filters the table; on the other pages it opens that brand's page
   function go(name) {
-    // signed out too: the brand page opens blurred behind a "Please log in to continue" popup (js/auth.js)
-    location.href = url(name);
+    if (!document.getElementById('rows')) { location.href = url(name); return; }
+    input.value = name; close();
+    input.dispatchEvent(new CustomEvent('sm-pick'));
   }
 
   function render() {
@@ -82,12 +85,12 @@
     var o = e.target.closest('.bs-o'); if (!o) return;
     e.preventDefault(); go(shown[+o.dataset.i].name);
   });
-  // Enter: an exact brand name opens its page. On pages without their own search (no leaderboard
-  // table), Enter opens the best matching brand.
+  // Enter: home filters its table itself; elsewhere it opens the exact or else the best matching brand.
   form.addEventListener('submit', function (e) {
     var q = input.value.trim().toLowerCase(); if (!q) return;
+    if (document.getElementById('rows')) { close(); return; }
     var exact = brands.filter(function (b) { return b.name.toLowerCase() === q; })[0];
     if (exact) { e.preventDefault(); go(exact.name); return; }
-    if (!document.getElementById('rows')) { e.preventDefault(); if (shown.length) go(shown[0].name); }
+    e.preventDefault(); if (shown.length) go(shown[0].name);
   });
 })();

@@ -7,10 +7,10 @@
 //      wrote, so the form cannot be used to send someone else's text to a stranger. If only this one
 //      fails, it is logged and the visitor still sees success.
 //
-// Set the mail server in Vercel (see .env.auth.example); until then the form answers "not set up yet".
+// Set the mail server in Vercel (see .env.example); until then the form answers "not set up yet".
 // Locally, without one, the emails are printed to the console instead of sent.
 const nodemailer = require('nodemailer');
-const { IS_DEPLOYED, readJson, send } = require('./_lib/auth');
+const { IS_DEPLOYED, readJson, send } = require('./_lib/http');
 
 class HttpError extends Error { constructor(status, message) { super(message); this.status = status; } }
 

@@ -1,6 +1,6 @@
 // Local preview: serves SyncMedia-website4/ and runs api/**/*.js the way Vercel does.
 //   node scripts/dev-server.js [port]
-// Reads GOOGLE_CLIENT_ID / AUTH_SECRET / AUTH_ALLOWED_DOMAINS from .env.local if present.
+// Reads the mail settings (.env.example) from .env.local if present.
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
