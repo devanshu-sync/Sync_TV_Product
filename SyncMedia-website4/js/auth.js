@@ -1,9 +1,9 @@
 // Sign-in state for every page (Google SSO, see api/auth/*).
-// - Signed out, the header "Log In" button and Enter in the header search go to the full login page
-//   (login.html), which returns to where the visitor was.
+// - Signed out, Enter in the header search goes to the full login page (login.html), which returns to
+//   where the visitor was. The header itself has no login button, only "Contact us".
 // - Picking a brand suggestion opens that brand's page; signed out it shows blurred behind a lock
 //   popup whose orange "Continue" button goes to the login page.
-// - Once signed in, "Log In" becomes an account menu and search works normally.
+// - Once signed in, an account menu (with Log out) shows beside "Contact us" and search works normally.
 // - Pages with <body data-auth-required="Feature name"> get that blur + lock popup when signed out.
 // Other scripts can read window.SM_AUTH.user (null when signed out), await SM_AUTH.ready, and call
 // SM_AUTH.prompt(label, next) to send the visitor to the login page.
@@ -91,13 +91,9 @@
     else if (document.activeElement === input) input.dispatchEvent(new Event('focus'));
   }
 
-  // ---------- header Log In button / account menu ----------
-  function setupLoginButton() {
-    var btn = document.getElementById('sm-login');
-    if (btn) btn.href = loginUrl();
-  }
+  // ---------- header account menu (signed in only) ----------
   function renderAccount() {
-    var btn = document.getElementById('sm-login');
+    var btn = document.querySelector('.head-right .sm-btn');
     if (!btn || !A.user) return;
     var u = A.user, first = (u.name || u.email).split(' ')[0];
     var av = u.picture
@@ -109,7 +105,7 @@
       '<svg width="12" height="7" viewBox="0 0 12 7" aria-hidden="true"><path d="M0 0h12L6 7z" fill="#5A6680"></path></svg></button>' +
       '<div class="sm-menu" id="sm-menu" role="menu" hidden><div class="who"><b>' + esc(u.name) + '</b><span>' + esc(u.email) + '</span></div>' +
       '<button type="button" role="menuitem" data-logout>Log out</button></div>';
-    btn.replaceWith(box);
+    btn.after(box);
     var toggle = box.querySelector('button'), menu = box.querySelector('.sm-menu');
     function set(open) { menu.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); }
     toggle.addEventListener('click', function () { set(menu.hidden); });
@@ -142,7 +138,6 @@
 
   function start() {
     setupSearch();
-    setupLoginButton();
     A.ready = fetch('/api/auth/session', { credentials: 'same-origin', cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : {}; })
       .catch(function () { return {}; })
