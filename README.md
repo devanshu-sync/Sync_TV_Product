@@ -6,7 +6,7 @@ Static SyncMedia website showing Indonesian TV ad data from an AdWatch dashboard
 - `SyncMedia-website4/about.html`: About
 - `SyncMedia-website4/contact.html`: Contact us; the form is emailed by `api/contact.js` (needs a mail server, see `.env.example`)
 - `SyncMedia-website4/top-ads.html`: redirect to `index.html`, so old Leaderboards links keep working
-- `SyncMedia-website4/brand.html?b=<brand>`: brand analytics (overall cards, daily TV spots, creatives). Opened by picking a brand in the header search (`js/brand-search.js`)
+- `SyncMedia-website4/brand.html?b=<brand>`: brand analytics preview, opened from a row of the table
 - `SyncMedia-website4/data/leaderboard.js`: static data generated from the export
 - `dashboard-export/`: raw export (JSON/CSV) the data file is built from
 
@@ -36,5 +36,5 @@ functions the way Vercel does.
 
 ## Brand analytics
 
-`brand.html` is a preview: `js/lock.js` blurs it behind a popup that leads to Contact us. There is no login;
-the lock is on the page only, the ad data file itself is public.
+`brand.html` shows a blurred demo dashboard behind a popup that says to contact us. Its charts are random demo
+numbers, new on each visit (`js/analytics-preview.js`). There is no login. The ad data file itself is public.

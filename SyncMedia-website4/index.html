@@ -446,8 +446,10 @@ a{color:#0F1B3D;text-decoration:none}a:hover{color:#1F5FD6}
   document.getElementById('rows').addEventListener('click', function (e) {
     if (e.target.closest('[data-reset]')) return resetAll();
     if (e.target.closest('.details')) return; // the link opens the brand page
-    var p = e.target.closest('[data-play]') || e.target.closest('.ad.has-video');
-    if (p) openModal(p.getAttribute('data-play') || p.getAttribute('data-id'));
+    var p = e.target.closest('[data-play]');
+    if (p) return openModal(p.getAttribute('data-play'));
+    var r = e.target.closest('.ad'); // anywhere else on the row opens the brand page
+    if (r) location.href = r.querySelector('.details').href;
   });
 
   // ---------- hover preview: play the row's video muted while hovered ----------

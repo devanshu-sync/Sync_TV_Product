@@ -1,0 +1,50 @@
+/* brand.html: demo cross-media dashboard, blurred behind a lock popup */
+.an-screen{height:100vh;display:flex;flex-direction:column;overflow:hidden;background:#F4F6FA}
+.an-page{position:relative;flex:1;min-height:0;overflow:hidden;display:flex;justify-content:flex-start;align-items:flex-start;user-select:none}
+.an-wrap{flex:0 0 auto;box-sizing:border-box;transform-origin:top left;filter:blur(12px)}
+.an-wrap *{pointer-events:none}
+/* a soft shade over the blurred dashboard (not the header), so the popup stands out */
+.an-page::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(15,27,61,.26),rgba(15,27,61,.14));pointer-events:none}
+.an-wrap{padding:20px 32px 16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch;font-family:Inter,system-ui,sans-serif;color:#1B2033}
+.an-card{background:#FFFFFF;border:1px solid #E4E8F0;border-radius:12px;padding:20px 22px}
+.an-card h2{margin:0 0 16px;font-size:16px;font-weight:700}
+.an-rings{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.an-ring{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border:1px solid #EDF0F5;border-radius:10px;font-size:13px;font-weight:500}
+.an-ring-v{font:700 17px Inter,system-ui,sans-serif;fill:#1B2033}
+.an-hbar{margin-bottom:12px;font-size:13px}
+.an-hbar div{display:flex;justify-content:space-between;margin-bottom:6px}
+.an-hbar i{display:block;height:6px;border-radius:3px;background:#EEF0F4}
+.an-hbar s{display:block;height:100%;border-radius:3px}
+.an-freq{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #EEF0F4;font-size:13px}
+.an-freq span{display:flex;align-items:center;gap:8px}
+.an-freq i,.an-legend i{display:inline-block;width:8px;height:8px;border-radius:50%}
+.an-bars{display:flex;align-items:flex-end;padding-top:18px}
+.an-bar-col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
+.an-bar{width:100%;border-radius:3px 3px 0 0}
+.an-bar-v{font-size:10.5px;font-weight:600;margin-bottom:4px}
+.an-bar-l{font-size:10px;color:#5A6680;margin-top:6px;white-space:nowrap;transform:rotate(-35deg);transform-origin:top right;height:34px}
+.an-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:14px;font-size:11.5px;color:#3A4256}
+.an-legend span{display:inline-flex;align-items:center;gap:6px}
+.an-venn{display:block;width:100%;max-width:560px;margin:0 auto}
+.an-venn-v{font:600 12px Inter,system-ui,sans-serif;fill:#2A2F45}
+.an-donut{display:block;width:210px;margin:20px auto 0}
+.an-groups{display:flex;gap:4px;height:200px;align-items:stretch}
+.an-group{flex:1;display:flex;flex-direction:column;min-width:0}
+.an-group-bars{flex:1;display:flex;align-items:flex-end;gap:1px;border-bottom:1px solid #E4E8F0}
+.an-group-bars i{flex:1;border-radius:2px 2px 0 0}
+.an-group span{font-size:9px;color:#5A6680;text-align:center;margin-top:6px;white-space:nowrap}
+.an-note{text-align:center;font-size:12px;color:#5A6680;margin:4px 0 0}
+
+/* lock popup: a padlock on a plain white card */
+/* the layer lets clicks through to the header around the card, so the page never feels stuck */
+.an-lock{position:fixed;inset:0;z-index:60;pointer-events:none;display:flex;align-items:center;justify-content:center;padding:20px;background:transparent;font-family:Rubik,system-ui,sans-serif;animation:an-in .2s ease-out}
+@keyframes an-in{from{opacity:0}to{opacity:1}}
+.an-lock-card{pointer-events:auto;box-sizing:border-box;position:relative;width:min(440px,100%);text-align:center;padding:40px 36px 36px;border-radius:12px;overflow:hidden;isolation:isolate;background:#FFFFFF;box-shadow:0 24px 60px rgba(15,27,61,.3)}
+.an-art{display:block;width:132px;height:auto;margin:0 auto 22px}
+.an-lock-card h1{margin:0 0 10px;font-size:27px;font-weight:700;color:#2E3138}
+.an-lock-card p{margin:0 auto;max-width:330px;font-size:15px;line-height:1.55;color:#3F4652}
+@media (prefers-reduced-motion:reduce){.an-lock{animation:none}}
+.an-s2{grid-column:span 2}.an-s4,.an-note{grid-column:1/-1}
+.an-venn{max-height:300px}
+/* phones: the header is about 206px tall; centre the popup in the space below it */
+@media (max-width:600px){.an-lock{top:206px;padding:12px 20px}.an-lock-card{padding:28px 24px}}
