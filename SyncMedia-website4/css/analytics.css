@@ -43,6 +43,8 @@
 .an-art{display:block;width:132px;height:auto;margin:0 auto 22px}
 .an-lock-card h1{margin:0 0 10px;font-size:27px;font-weight:700;color:#2E3138}
 .an-lock-card p{margin:0 auto;max-width:330px;font-size:15px;line-height:1.55;color:#3F4652}
+.an-lock-card p + p{margin-top:12px}
+.an-lock-card .sm-btn{margin-top:22px}
 @media (prefers-reduced-motion:reduce){.an-lock{animation:none}}
 .an-s2{grid-column:span 2}.an-s4,.an-note{grid-column:1/-1}
 .an-venn{max-height:300px}
